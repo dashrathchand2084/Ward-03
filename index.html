@@ -2897,82 +2897,173 @@
     ];
 
     /* ==========================================================================
-       3. REALISTIC TACTILE CLICK AUDIO ENGINE (PURE WEB AUDIO API — ZERO FILES)
+       3. PRECISION MEDIUM-VOLUME TACTILE CLICK AUDIO (100% FREE, CLICK-ONLY)
        ========================================================================== */
     var clickAudioCtx = null;
+    var tapPrimaryBuffer = null;
+    var tapSoftBackBuffer = null;
+    var lastClickSoundTs = 0;
 
-    function getAudioContext() {
+    /* Pre-synthesize a crisp, balanced medium-volume tactile switch click (iOS/Pixel feel) */
+    function buildPrecisionClickBuffer(ctx, isBack) {
+      var sampleRate = ctx.sampleRate || 44100;
+      var durationSec = isBack ? 0.024 : 0.030;
+      var length = Math.max(1, Math.floor(sampleRate * durationSec));
+      var buffer = ctx.createBuffer(1, length, sampleRate);
+      var channel = buffer.getChannelData(0);
+
+      var phaseBody = 0;
+      var smoothNoise = 0;
+
+      for (var i = 0; i < length; i++) {
+        var t = i / sampleRate;
+
+        // Crisp 0.5ms attack and smooth 4ms tail for zero distortion on mobile speakers
+        var attack = t < 0.0005 ? (t / 0.0005) : 1;
+        var release = (durationSec - t) < 0.004 ? Math.max(0, (durationSec - t) / 0.004) : 1;
+
+        // Layer 1: Realistic precision "tik" transient (first ~3ms)
+        var rawNoise = (Math.random() * 2 - 1);
+        smoothNoise = smoothNoise * 0.52 + rawNoise * 0.48;
+        var clickTransient =
+          Math.sin(2 * Math.PI * (isBack ? 2100 : 2850) * t) * Math.exp(-t * 950) * 0.42 +
+          smoothNoise * Math.exp(-t * 850) * (isBack ? 0.18 : 0.25);
+
+        // Layer 2: Clean, tactile resonant "tok" body (gives satisfying physical weight)
+        var freqBody, envBody, envHarm, masterVol;
+        if (!isBack) {
+          freqBody = 350 + 560 * Math.exp(-t * 260);
+          envBody = Math.exp(-t * 125) * 0.68;
+          envHarm = Math.exp(-t * 240) * 0.14;
+          masterVol = 0.46; // Balanced medium volume for primary taps
+        } else {
+          freqBody = 230 + 380 * Math.exp(-t * 250);
+          envBody = Math.exp(-t * 145) * 0.62;
+          envHarm = Math.exp(-t * 260) * 0.10;
+          masterVol = 0.34; // Slightly softer medium-low tap for Back/Close
+        }
+
+        phaseBody += (2 * Math.PI * freqBody) / sampleRate;
+
+        var bodyTone =
+          Math.sin(phaseBody) * envBody +
+          Math.sin(phaseBody * 2) * envHarm;
+
+        var mixed = (clickTransient + bodyTone) * attack * release;
+        channel[i] = Math.tanh(mixed * 1.15) * masterVol;
+      }
+
+      return buffer;
+    }
+
+    function ensureClickAudioReady() {
       if (!clickAudioCtx) {
         var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          try { clickAudioCtx = new Ctx(); } catch (e) {}
+        if (!Ctx) return null;
+        try {
+          clickAudioCtx = new Ctx({ latencyHint: "interactive" });
+        } catch (e) {
+          try { clickAudioCtx = new Ctx(); } catch (err) { return null; }
         }
       }
-      if (clickAudioCtx && clickAudioCtx.state === "suspended") {
-        try { clickAudioCtx.resume(); } catch (e) {}
+      if (clickAudioCtx && !tapPrimaryBuffer) {
+        try {
+          tapPrimaryBuffer = buildPrecisionClickBuffer(clickAudioCtx, false);
+          tapSoftBackBuffer = buildPrecisionClickBuffer(clickAudioCtx, true);
+        } catch (e) {}
       }
       return clickAudioCtx;
     }
 
-    function playRealisticClick() {
+    function fireBufferNow(ctx, buf) {
       try {
-        var ctx = getAudioContext();
-        if (!ctx) return;
-
-        var now = ctx.currentTime;
-
-        // Layer 1: Crisp mechanical transient tick (bandpass-filtered micro noise)
-        var bufferSize = Math.floor(ctx.sampleRate * 0.012);
-        var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        var output = noiseBuffer.getChannelData(0);
-        for (var i = 0; i < bufferSize; i++) {
-          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
-        }
-
-        var noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
-
-        var filter = ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.setValueAtTime(2200, now);
-        filter.Q.setValueAtTime(1.8, now);
-
-        var noiseGain = ctx.createGain();
-        noiseGain.gain.setValueAtTime(0.18, now);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.012);
-
-        noise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(ctx.destination);
-        noise.start(now);
-
-        // Layer 2: Soft organic tactile body tap
-        var osc = ctx.createOscillator();
-        var oscGain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.exponentialRampToValueAtTime(140, now + 0.028);
-
-        oscGain.gain.setValueAtTime(0.14, now);
-        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-
-        osc.connect(oscGain);
-        oscGain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.032);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = 0.99 + (Math.random() * 0.02);
+        src.connect(ctx.destination);
+        src.start(0);
       } catch (e) {}
     }
 
-    function initClickAudioFeedback() {
-      document.addEventListener("click", function (e) {
-        var target = e.target;
-        if (!target || !target.closest) return;
-        var interactive = target.closest(
-          "button, a, .grid-tile, .neu-btn, .check-row, .notice-bar, .notice-card-row, .smart-img-box, .tbl-btn, .zoom-ctrl-btn"
-        );
-        if (interactive) {
-          playRealisticClick();
+    function playRealisticClick(isBackOrClose) {
+      var nowMs = Date.now();
+      if (nowMs - lastClickSoundTs < 85) return;
+      lastClickSoundTs = nowMs;
+
+      // Subtle 5ms haptic feedback on supported Android devices
+      try {
+        if (navigator.vibrate) navigator.vibrate(5);
+      } catch (e) {}
+
+      try {
+        var ctx = ensureClickAudioReady();
+        var buf = isBackOrClose ? (tapSoftBackBuffer || tapPrimaryBuffer) : tapPrimaryBuffer;
+        if (!ctx || !buf) return;
+
+        if (ctx.state === "suspended") {
+          var p = ctx.resume();
+          if (p && typeof p.then === "function") {
+            p.then(function () { fireBufferNow(ctx, buf); }).catch(function () {});
+          } else {
+            fireBufferNow(ctx, buf);
+          }
+        } else {
+          fireBufferNow(ctx, buf);
         }
+      } catch (e) {}
+    }
+
+    function findInteractiveTarget(target) {
+      if (!target || !target.closest) return null;
+      return target.closest(
+        "button, a, .grid-tile, .neu-btn, .check-row, .notice-bar, .notice-card-row, .smart-img-box, .tbl-btn, .zoom-ctrl-btn"
+      );
+    }
+
+    function initClickAudioFeedback() {
+      var downX = 0;
+      var downY = 0;
+      var movedTooFar = false;
+
+      // Silently pre-unlock AudioContext on first touch (plays ZERO sound)
+      function silentWarmUp() {
+        var ctx = ensureClickAudioReady();
+        if (ctx && ctx.state === "suspended") {
+          try { ctx.resume(); } catch (e) {}
+        }
+      }
+      document.addEventListener("touchstart", silentWarmUp, { once: true, capture: true, passive: true });
+      document.addEventListener("pointerdown", silentWarmUp, { once: true, capture: true, passive: true });
+
+      // Track finger movement so drags/scrolls never trigger a click sound
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches[0]) {
+          downX = e.touches[0].clientX;
+          downY = e.touches[0].clientY;
+          movedTooFar = false;
+        }
+      }, { capture: true, passive: true });
+
+      document.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches[0]) {
+          if (Math.abs(e.touches[0].clientX - downX) > 10 || Math.abs(e.touches[0].clientY - downY) > 10) {
+            movedTooFar = true;
+          }
+        }
+      }, { capture: true, passive: true });
+
+      // Play sound STRICTLY ONCE on real single button clicks (never while scrolling or touching)
+      document.addEventListener("click", function (e) {
+        if (movedTooFar) {
+          movedTooFar = false;
+          return;
+        }
+        var interactive = findInteractiveTarget(e.target);
+        if (!interactive) return;
+        var isBack = interactive.classList.contains("back-chip") ||
+                     interactive.classList.contains("bottom-back-btn") ||
+                     interactive.classList.contains("modal-close");
+        playRealisticClick(isBack);
       }, true);
     }
 
@@ -2981,6 +3072,8 @@
        ========================================================================== */
     var state = {
       screenStack: ["screen-home"],
+      scrollPositions: {},
+      ignoreNextPopState: false,
       wadapatraCat: "all",
       wadapatraSearch: "",
       homeLoopItems: ["दशरथचन्द नगरपालिका वडा नं. ०३ (दुर्गाभवानी) डिजिटल पोर्टलमा स्वागत छ।"],
@@ -3094,17 +3187,44 @@
     }
 
     /* ==========================================================================
-       5. NAVIGATION & HARDWARE BACK BUTTON SUPPORT
+       5. NAVIGATION, SCROLL MEMORY & HARDWARE BACK BUTTON SUPPORT
        ========================================================================== */
-    function showScreen(screenId, pushHistory) {
+    if ("scrollRestoration" in history) {
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+    }
+
+    function getCurrentScrollY() {
+      return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    }
+
+    function showScreen(screenId, pushHistory, restoreScroll) {
       if (typeof pushHistory === "undefined") pushHistory = true;
+      if (typeof restoreScroll === "undefined") restoreScroll = false;
+
+      // Save the exact scroll position of the screen we are leaving before hiding it
+      var activeScreen = document.querySelector(".screen.active");
+      if (activeScreen && activeScreen.id && activeScreen.id !== screenId && !restoreScroll) {
+        state.scrollPositions[activeScreen.id] = getCurrentScrollY();
+      }
+
       var screens = document.querySelectorAll(".screen");
       for (var i = 0; i < screens.length; i++) {
         screens[i].classList.remove("active");
       }
       var target = document.getElementById(screenId);
       if (target) target.classList.add("active");
-      window.scrollTo(0, 0);
+
+      // Restore exact previous scroll spot when coming back, or start at top on fresh entry
+      var targetY = restoreScroll ? (state.scrollPositions[screenId] || 0) : 0;
+      window.scrollTo(0, targetY);
+      if (restoreScroll && targetY > 0) {
+        requestAnimationFrame(function () {
+          window.scrollTo(0, targetY);
+        });
+        setTimeout(function () {
+          window.scrollTo(0, targetY);
+        }, 35);
+      }
 
       if (pushHistory && state.screenStack[state.screenStack.length - 1] !== screenId) {
         state.screenStack.push(screenId);
@@ -3116,20 +3236,26 @@
 
     function goBack() {
       if (state.screenStack.length > 1) {
-        state.screenStack.pop();
+        var leaving = state.screenStack.pop();
+        delete state.scrollPositions[leaving];
         var prev = state.screenStack[state.screenStack.length - 1];
-        showScreen(prev, false);
+        showScreen(prev, false, true);
         try {
           if (history.state && history.state.screenId) {
+            state.ignoreNextPopState = true;
             history.back();
           }
         } catch (e) {}
       } else {
-        showScreen("screen-home", false);
+        showScreen("screen-home", false, true);
       }
     }
 
     window.addEventListener("popstate", function () {
+      if (state.ignoreNextPopState) {
+        state.ignoreNextPopState = false;
+        return;
+      }
       if (document.getElementById("img-zoom-overlay").classList.contains("open")) {
         closeImageZoom();
         return;
@@ -3139,9 +3265,10 @@
         return;
       }
       if (state.screenStack.length > 1) {
-        state.screenStack.pop();
+        var leaving = state.screenStack.pop();
+        delete state.scrollPositions[leaving];
         var prev = state.screenStack[state.screenStack.length - 1];
-        showScreen(prev, false);
+        showScreen(prev, false, true);
       }
     });
 
