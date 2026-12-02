@@ -3145,6 +3145,7 @@
       skillAllItems: [],
       bloodAllDonors: [],
       bloodActiveGroup: "सबै",
+      priceAllItems: [],
       sportAllItems: []
     };
 
@@ -4684,11 +4685,30 @@
     }
 
     function fetchAndRenderDynamicModule(id, filePath, container, bustCache) {
-      var url = bustCache ? (filePath + "?t=" + Date.now()) : filePath;
-      fetch(url)
-        .then(function (res) {
+      function buildAltCasePath(path) {
+        var slashIdx = path.lastIndexOf("/");
+        var dir = slashIdx >= 0 ? path.substring(0, slashIdx + 1) : "";
+        var file = slashIdx >= 0 ? path.substring(slashIdx + 1) : path;
+        if (!file) return null;
+        var first = file.charAt(0);
+        var flipped = first === first.toLowerCase() ? first.toUpperCase() : first.toLowerCase();
+        var altFile = flipped + file.slice(1);
+        return altFile !== file ? (dir + altFile) : null;
+      }
+
+      function fetchJsonSafe(path) {
+        var url = bustCache ? (path + "?t=" + Date.now()) : path;
+        return fetch(url).then(function (res) {
           if (!res.ok) throw new Error("NOT_FOUND");
           return res.json();
+        });
+      }
+
+      var altPath = buildAltCasePath(filePath);
+      fetchJsonSafe(filePath)
+        .catch(function () {
+          if (altPath) return fetchJsonSafe(altPath);
+          throw new Error("NOT_FOUND");
         })
         .then(function (data) {
           if (!data || typeof data !== "object" || Object.keys(data).length === 0) {
@@ -5230,6 +5250,151 @@
 
       html += '</tbody></table></div>';
       container.innerHTML = html;
+    }
+
+    /* ---------- BUTTON 21: कक्षा ५, ८ र १० लाइभ क्लास (21/class.json) ---------- */
+    function renderBtn21LiveClass(data, container) {
+      if (!data.objective && !data.status) {
+        container.innerHTML = buildEmptyFallbackHtml();
+        return;
+      }
+      var html = buildObjectiveBoxHtml(data.objective);
+      if (data.status) {
+        html +=
+          '<div class="neu-card status-hero-card">' +
+            '<div style="font-size:40px; margin-bottom:10px;">🎓</div>' +
+            '<div class="status-hero-badge">' + escapeHtml(data.status) + '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    /* ---------- BUTTON 22: नागरिक चौतारी (22/chautari.json — YouTube Only) ---------- */
+    function renderBtn22Chautari(data, container) {
+      var list = Array.isArray(data.videos) ? data.videos : [];
+      if (!data.objective && !list.length) {
+        container.innerHTML = buildEmptyFallbackHtml();
+        return;
+      }
+      var html = buildObjectiveBoxHtml(data.objective);
+      if (!list.length) {
+        html += buildEmptyFallbackHtml();
+        container.innerHTML = html;
+        return;
+      }
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i] || {};
+        var accent = CARD_ACCENTS[i % CARD_ACCENTS.length];
+        var yt = String(v.youtube || "").trim();
+        var hasYt = isValidHttpUrl(yt);
+
+        html +=
+          '<div class="neu-card dyn-card ' + accent + '">' +
+            '<h3 class="dyn-card-title">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(v.title || "भिडियो") + '</h3>' +
+            (v.description ? '<p class="about-para" style="font-size:14.5px; margin-bottom:11px;">' + escapeHtml(v.description) + '</p>' : '') +
+            (hasYt
+              ? '<a href="' + escapeHtml(yt) + '" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-youtube" style="width:100%; padding:11px 10px; font-size:14px;">▶ YouTube मा हेर्नुहोस्</a>'
+              : '') +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    /* ---------- BUTTON 23: वंशावली (23/bansawali.json) ---------- */
+    function renderBtn23Bansawali(data, container) {
+      var url = String(data.redirectUrl || "").trim();
+      if (!data.objective && !url) {
+        container.innerHTML = buildEmptyFallbackHtml();
+        return;
+      }
+      var html = buildObjectiveBoxHtml(data.objective);
+      var hasValidLink = isValidHttpUrl(url);
+
+      html += '<div class="neu-card dyn-card accent-emerald" style="text-align:center;">';
+      if (hasValidLink) {
+        html +=
+          '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="neu-btn bansawali-cta-btn">' +
+            '🌳 वंशावली पेज खोल्नुहोस्' +
+          '</a>';
+      } else {
+        html +=
+          '<button type="button" class="neu-btn bansawali-cta-btn" onclick="showToast(\'वंशावली पेजको लिङ्क चाँडै अपडेट गरिनेछ।\')">' +
+            '🌳 वंशावली पेज खोल्नुहोस्' +
+          '</button>';
+      }
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    /* ---------- BUTTON 24: खाद्य तथा तरकारी मूल्य (24/price.json or 24/Price.json) ---------- */
+    function renderBtn24Price(data, container) {
+      var list = Array.isArray(data.items) ? data.items : [];
+      if (!data.objective && !list.length) {
+        container.innerHTML = buildEmptyFallbackHtml();
+        return;
+      }
+      state.priceAllItems = list;
+
+      var html = buildObjectiveBoxHtml(data.objective);
+      if (data.updatedDate) {
+        html += '<div class="updated-date-bar">📅 अद्यावधिक मिति: ' + escapeHtml(toNepaliDigits(data.updatedDate)) + '</div>';
+      }
+      if (!list.length) {
+        html += buildEmptyFallbackHtml();
+        container.innerHTML = html;
+        return;
+      }
+
+      html +=
+        '<div class="neu-inset search-box" style="margin-bottom:12px;">' +
+          '<span>🔍</span>' +
+          '<input id="price-search-input" type="text" placeholder="खाद्य वा तरकारीको नाम खोज्नुहोस्..." autocomplete="off" />' +
+        '</div>' +
+        '<div id="price-table-wrap"></div>';
+
+      container.innerHTML = html;
+      renderPriceTable("");
+      document.getElementById("price-search-input").addEventListener("input", function () {
+        renderPriceTable(this.value);
+      });
+    }
+
+    function renderPriceTable(query) {
+      var wrap = document.getElementById("price-table-wrap");
+      if (!wrap) return;
+      var q = (query || "").trim().toLowerCase();
+      var list = state.priceAllItems.filter(function (it) {
+        if (!q) return true;
+        return (
+          String(it.name || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.unit || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.price || "").toLowerCase().indexOf(q) !== -1
+        );
+      });
+
+      if (!list.length) {
+        wrap.innerHTML = '<div class="neu-card state-box">' + (state.priceAllItems.length ? 'खोजिएको वस्तु भेटिएन।' : 'विवरण चाँडै अपडेट गरिनेछ।') + '</div>';
+        return;
+      }
+
+      var html =
+        '<div class="table-scroll-wrap">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>वस्तु</th><th>एकाइ</th><th>मूल्य</th></tr></thead>' +
+            '<tbody>';
+
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i] || {};
+        html +=
+          '<tr>' +
+            '<td style="font-weight:700;">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(it.name || "-") + '</td>' +
+            '<td><span class="dyn-pill pill-cyan">' + escapeHtml(it.unit || "-") + '</span></td>' +
+            '<td style="font-weight:800; color:#15803d; white-space:nowrap;">' + escapeHtml(it.price ? toNepaliDigits(it.price) : "-") + '</td>' +
+          '</tr>';
+      }
+
+      html += '</tbody></table></div>';
+      wrap.innerHTML = html;
     }
 
     /* ---------- BUTTON 25: खेलकुद सामग्रीहरू (25/sport.json + optional 25/{id}.jpg/.png) ---------- */
