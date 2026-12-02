@@ -596,6 +596,57 @@
       white-space: nowrap;
     }
 
+    /* Current Nepali BS Date Banner (Between Search Strip & Button 1) */
+    #nepali-date {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(120deg, #fff5f7 0%, #eff6ff 50%, #ecfdf5 100%),
+        var(--edge-rainbow);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      background-size: 100% 100%, 280% 280%;
+      animation: edgeColorFlow 5.5s linear infinite;
+      box-shadow: var(--flat-shadow-sm);
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    #nepali-date::before {
+      content: "📅";
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    #nepali-date .nd-month-day {
+      background: linear-gradient(90deg, #dc2626 0%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #1d4ed8;
+    }
+
+    #nepali-date .nd-weekday {
+      color: #047857;
+      background: #d1fae5;
+      border: 1px solid #a7f3d0;
+      padding: 1px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
     /* Primary Button 1: Top-Centered Single Bright Color + Animated Edge */
     .btn-primary-hero {
       width: 100%;
@@ -2321,6 +2372,9 @@
         </button>
       </div>
 
+      <!-- Current Nepali (BS 2083) Month, Day & Weekday Banner (Asia/Kathmandu) -->
+      <div id="nepali-date" aria-live="polite"></div>
+
       <!-- Button 1: Top-Centered Full-Width Bright Citizen Charter -->
       <button
         id="home-btn-1"
@@ -2331,7 +2385,7 @@
         <div class="btn-primary-hero-left">
           <div class="hero-icon-badge">📜</div>
           <div>
-            <div class="btn-primary-hero-title">१. सार्वजनिक वडापत्र</div>
+            <div class="btn-primary-hero-title">१. नागरिक बडापत्र</div>
             <div class="btn-primary-hero-sub">७६ वडा सेवा, कागजात, शुल्क र निवेदन ढाँचा</div>
           </div>
         </div>
@@ -2363,7 +2417,7 @@
     <section id="screen-wadapatra" class="screen">
       <div class="neu-card sub-topbar">
         <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
-        <div class="sub-title">सार्वजनिक वडापत्र</div>
+        <div class="sub-title">नागरिक बडापत्र</div>
       </div>
 
       <div class="filter-toolbar">
@@ -2790,7 +2844,7 @@
       { id: 22, title: "नागरिक चौतारी", icon: "🌳", live: true,  action: "dyn_22" },
       { id: 23, title: "वंशावली", icon: "🧬", live: true,  action: "dyn_23" },
       { id: 24, title: "खाद्य तथा तरकारी मूल्य", icon: "🛒", live: true,  action: "dyn_24" },
-      { id: 25, title: "विविध", icon: "📌", live: false }
+      { id: 25, title: "खेलकुद सामग्रीहरू", icon: "⚽", live: false }
     ];
 
     var WADAPATRA_CATEGORIES = [
@@ -3405,7 +3459,7 @@
       var container = document.getElementById("home-grid");
       var btn1 = document.getElementById("home-btn-1");
 
-      if (q && "१. नागरिक वडापत्र सार्वजनिक".indexOf(q) === -1 && q !== "1" && q !== "१") {
+      if (q && "१. नागरिक बडापत्र वडापत्र".indexOf(q) === -1 && q !== "1" && q !== "१") {
         btn1.style.display = "none";
       } else {
         btn1.style.display = "flex";
@@ -5299,11 +5353,131 @@
     }
 
     /* ==========================================================================
+       14B. VERIFIED 2083 BS NEPALI DATE BANNER (MANGSIR - CHAITRA 2083, NST)
+       ========================================================================== */
+    var BS_2083_MONTH_MAP = [
+      { name: "मङ्सिर", days: 29, startUtc: Date.UTC(2026, 10, 17) }, // 2026-11-17 to 2026-12-15
+      { name: "पुस",    days: 30, startUtc: Date.UTC(2026, 11, 16) }, // 2026-12-16 to 2027-01-14
+      { name: "माघ",    days: 29, startUtc: Date.UTC(2027, 0, 15)  }, // 2027-01-15 to 2027-02-12
+      { name: "फागुन",  days: 30, startUtc: Date.UTC(2027, 1, 13)  }, // 2027-02-13 to 2027-03-14
+      { name: "चैत",    days: 30, startUtc: Date.UTC(2027, 2, 15)  }  // 2027-03-15 to 2027-04-13
+    ];
+
+    var NEPALI_WEEKDAYS = [
+      "आइतबार", "सोमबार", "मङ्गलबार", "बुधबार", "बिहीबार", "शुक्रबार", "शनिबार"
+    ];
+
+    /* Get current date & weekday strictly in Asia/Kathmandu (UTC+5:45) */
+    function getKathmanduDateParts() {
+      var now = new Date();
+      try {
+        if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+          var fmt = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kathmandu",
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+            weekday: "short",
+            hour: "numeric",
+            minute: "numeric",
+            second: "numeric",
+            hour12: false
+          });
+          var parts = fmt.formatToParts(now);
+          var map = {};
+          for (var i = 0; i < parts.length; i++) {
+            map[parts[i].type] = parts[i].value;
+          }
+          var wdIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(map.weekday);
+          var y = parseInt(map.year, 10);
+          var m = parseInt(map.month, 10);
+          var d = parseInt(map.day, 10);
+          var hr = parseInt(map.hour, 10);
+          var min = parseInt(map.minute, 10);
+          var sec = parseInt(map.second, 10);
+          if (!isNaN(y) && !isNaN(m) && !isNaN(d) && wdIdx >= 0) {
+            var secsNow = ((isNaN(hr) ? 0 : (hr % 24)) * 3600) + ((isNaN(min) ? 0 : min) * 60) + (isNaN(sec) ? 0 : sec);
+            return {
+              year: y,
+              month: m,
+              day: d,
+              weekdayIndex: wdIdx,
+              msUntilMidnight: ((24 * 3600) - secsNow) * 1000
+            };
+          }
+        }
+      } catch (e) {}
+
+      // Safe fallback for older Android browsers (fixed UTC+05:45 = +345 minutes)
+      var nst = new Date(now.getTime() + (345 * 60000));
+      var secsPassed = (nst.getUTCHours() * 3600) + (nst.getUTCMinutes() * 60) + nst.getUTCSeconds();
+      return {
+        year: nst.getUTCFullYear(),
+        month: nst.getUTCMonth() + 1,
+        day: nst.getUTCDate(),
+        weekdayIndex: nst.getUTCDay(),
+        msUntilMidnight: ((24 * 3600) - secsPassed) * 1000
+      };
+    }
+
+    /* Render strictly Month, Day (Nepali Unicode), and Weekday into #nepali-date */
+    function updateNepaliDateBanner() {
+      try {
+        var el = document.getElementById("nepali-date");
+        if (!el) return;
+
+        var ktm = getKathmanduDateParts();
+        var todayUtc = Date.UTC(ktm.year, ktm.month - 1, ktm.day);
+        var msPerDay = 86400000;
+        var matchedMonth = null;
+        var matchedDay = 0;
+
+        for (var i = 0; i < BS_2083_MONTH_MAP.length; i++) {
+          var mObj = BS_2083_MONTH_MAP[i];
+          var diffDays = Math.round((todayUtc - mObj.startUtc) / msPerDay);
+          if (diffDays >= 0 && diffDays < mObj.days) {
+            matchedMonth = mObj.name;
+            matchedDay = diffDays + 1;
+            break;
+          }
+        }
+
+        if (!matchedMonth) {
+          el.style.display = "none";
+          return;
+        }
+
+        var dayNep = toNepaliDigits(matchedDay);
+        var weekdayNep = NEPALI_WEEKDAYS[ktm.weekdayIndex] || "";
+
+        el.innerHTML =
+          '<span class="nd-month-day">' + escapeHtml(matchedMonth) + ' ' + escapeHtml(dayNep) + ' गते,</span>' +
+          '<span class="nd-weekday">' + escapeHtml(weekdayNep) + '</span>';
+        el.style.display = "flex";
+
+        // Automatically flip date right after midnight Nepal Standard Time
+        clearTimeout(el._midnightTimer);
+        var delay = Math.max(1000, (ktm.msUntilMidnight || 60000) + 1500);
+        el._midnightTimer = setTimeout(updateNepaliDateBanner, delay);
+      } catch (e) {
+        try {
+          var fallbackEl = document.getElementById("nepali-date");
+          if (fallbackEl) fallbackEl.style.display = "none";
+        } catch (err) {}
+      }
+    }
+
+    /* ==========================================================================
        15. APP INITIALIZATION
        ========================================================================== */
     document.addEventListener("DOMContentLoaded", function () {
       // Enable realistic tactile click sound across all interactive UI elements
       initClickAudioFeedback();
+
+      // Display verified 2083 BS Nepali Date (Asia/Kathmandu, crash-proof)
+      try {
+        updateNepaliDateBanner();
+      } catch (e) {}
 
       // Set WhatsApp Group link
       var waBtn = document.getElementById("whatsapp-btn");
