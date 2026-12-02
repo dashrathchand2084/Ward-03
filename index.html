@@ -2079,6 +2079,453 @@
       font-weight: 800;
     }
 
+    /* ==========================================================================
+       BUTTON 6 SCOPED STYLES (.b6-*) — PARADARSHITA RA BUDGET
+       ========================================================================== */
+    .b6-policy-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      box-shadow: var(--flat-shadow-sm);
+    }
+
+    .b6-policy-icon {
+      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .b6-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .b6-card-head .dyn-card-title {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .b6-status {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .b6-status-done {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .b6-status-ongoing {
+      background: #ffedd5;
+      color: #c2410c;
+      border-color: #fdba74;
+    }
+
+    .b6-status-planned {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .b6-budget-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 11px;
+    }
+
+    .b6-budget-cell {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+    }
+
+    .b6-budget-cell.b6-cell-total {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .b6-budget-cell.b6-cell-spent {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .b6-budget-cell.b6-cell-rem {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .b6-budget-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .b6-budget-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .b6-cell-total .b6-budget-val { color: #1d4ed8; }
+    .b6-cell-spent .b6-budget-val { color: #c2410c; }
+    .b6-cell-rem   .b6-budget-val { color: #047857; }
+
+    .b6-progress-wrap {
+      margin-bottom: 11px;
+    }
+
+    .b6-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .b6-progress-pct {
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .b6-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .b6-progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .b6-fill-done    { background: linear-gradient(90deg, #059669, #10b981); }
+    .b6-fill-ongoing { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+    .b6-fill-planned { background: linear-gradient(90deg, #2563eb, #64748b); }
+
+    .b6-updated-meta {
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .b6-points-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .b6-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+
+    .b6-detail-btn {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Button 6 Detail Modal */
+    .b6-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .b6-modal-backdrop.open {
+      display: flex;
+    }
+
+    .b6-modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .b6-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 12px 14px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border-bottom: 1.5px solid #dbeafe;
+      flex-shrink: 0;
+    }
+
+    .b6-modal-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .b6-modal-title {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e3a8a;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .b6-modal-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .b6-modal-updated {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .b6-modal-close {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .b6-modal-close:active {
+      transform: scale(0.94);
+      background: #f1f5f9;
+    }
+
+    .b6-modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .b6-sec {
+      margin-bottom: 16px;
+    }
+
+    .b6-sec:last-child {
+      margin-bottom: 0;
+    }
+
+    .b6-sec-heading {
+      margin: 0 0 9px 0;
+      padding-left: 9px;
+      border-left: 4px solid #2563eb;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.35;
+    }
+
+    .b6-sec-heading.b6-head-exp {
+      border-left-color: #059669;
+    }
+
+    .b6-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .b6-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+
+    .b6-table th {
+      background: #1e40af;
+      color: #ffffff;
+      font-weight: 800;
+      text-align: left;
+      padding: 8px 8px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .b6-table.b6-exp-table th {
+      background: #047857;
+    }
+
+    .b6-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+
+    .b6-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .b6-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .b6-phone-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      color: #059669;
+      text-decoration: underline;
+      white-space: nowrap;
+      display: inline-block;
+      padding: 4px 0;
+    }
+
+    .b6-copy-btn {
+      min-height: 36px;
+      min-width: 56px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .b6-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .b6-copy-btn.b6-copied {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .b6-exp-empty {
+      padding: 18px 12px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .b6-exp-item {
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+
+    .b6-exp-detail {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64748b;
+      line-height: 1.38;
+    }
+
+    .b6-exp-amt {
+      font-weight: 800;
+      color: #b91c1c;
+      white-space: nowrap;
+    }
+
+    .b6-exp-summary {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1.5px solid #bfdbfe;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .b6-exp-sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .b6-exp-sum-row strong {
+      font-weight: 800;
+    }
+
+    .b6-sum-total strong { color: #1d4ed8; }
+    .b6-sum-spent strong { color: #c2410c; }
+    .b6-sum-rem   strong { color: #047857; }
+
     /* Tap-to-Zoom Fullscreen Lightbox */
     .zoom-overlay {
       position: fixed;
@@ -2773,6 +3220,22 @@
   </div>
 
   <!-- ==========================================================================
+       BUTTON 6 DETAIL MODAL (उपभोक्ता समिति र खर्च विवरण)
+       ========================================================================== -->
+  <div id="b6-modal-backdrop" class="b6-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="b6-modal-title" onclick="if(event.target === this) closeB6DetailModal()">
+    <div class="b6-modal-box">
+      <div class="b6-modal-head">
+        <div class="b6-modal-head-info">
+          <h3 id="b6-modal-title" class="b6-modal-title">आयोजना विवरण</h3>
+          <div id="b6-modal-meta" class="b6-modal-meta-row"></div>
+        </div>
+        <button type="button" class="b6-modal-close" onclick="closeB6DetailModal()" aria-label="बन्द गर्नुहोस्">✕</button>
+      </div>
+      <div id="b6-modal-body" class="b6-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        TAP-TO-ZOOM IMAGE LIGHTBOX (BUTTONS 9, 10, 11, 15, 16, 18)
        ========================================================================== -->
   <div id="img-zoom-overlay" class="zoom-overlay" role="dialog" aria-modal="true" aria-label="तस्बिर जुम">
@@ -2800,7 +3263,7 @@
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbylVwoy6IwEiaF3vGOdIWHkf2BZ96_Ua9ec6bIshOpiDlcWG-y2Tf1dqEI3w7YuDjkx/exec",
 
       // Ward WhatsApp Group Invite Link
-      WHATSAPP_LINK: "https://chat.whatsapp.com/GaitPAX7C45I6XAlY8RyQG?s=cl&p=a&iam=2",
+      WHATSAPP_LINK: "https://chat.whatsapp.com/HK6xTeRUiW0Ke27Cjun7NB?s=cl&p=a&iam=2",
 
       // Fallback Map Location for Button 2 (Overridden if MAP_COORDS is inside 2/intro.json)
       DEFAULT_MAP_LABEL: "दशरथचन्द न.पा. वडा नं. ०३ कार्यालय (दुर्गाभवानी, बैतडी)",
@@ -4746,13 +5209,45 @@
     }
 
     /* ---------- BUTTON 6: पारदर्शिता र बजेट (6/budget.json) ---------- */
+    var b6ProgramsCache = [];
+
+    function b6GetStatusMeta(statusRaw) {
+      var st = String(statusRaw || "").trim();
+      if (st.indexOf("सम्पन्न") !== -1) {
+        return { label: st, badgeClass: "b6-status-done", fillClass: "b6-fill-done" };
+      }
+      if (st.indexOf("निर्माणाधीन") !== -1) {
+        return { label: st, badgeClass: "b6-status-ongoing", fillClass: "b6-fill-ongoing" };
+      }
+      return { label: st || "योजनामा", badgeClass: "b6-status-planned", fillClass: "b6-fill-planned" };
+    }
+
+    function b6ClampPercent(val) {
+      var n = parseFloat(toEnglishDigits(String(val !== undefined && val !== null ? val : 0)));
+      if (isNaN(n)) n = 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
     function renderBtn6Budget(data, container) {
       var list = Array.isArray(data.programs) ? data.programs : [];
-      if (!data.objective && !list.length) {
+      var policy = String(data.updatePolicy || "").trim();
+      b6ProgramsCache = list;
+
+      if (!data.objective && !policy && !list.length) {
         container.innerHTML = buildEmptyFallbackHtml();
         return;
       }
+
       var html = buildObjectiveBoxHtml(data.objective);
+
+      if (policy) {
+        html +=
+          '<div class="b6-policy-badge">' +
+            '<span class="b6-policy-icon" aria-hidden="true">🔄</span>' +
+            '<span>' + escapeHtml(policy) + '</span>' +
+          '</div>';
+      }
+
       if (!list.length) {
         html += buildEmptyFallbackHtml();
         container.innerHTML = html;
@@ -4762,20 +5257,215 @@
       for (var i = 0; i < list.length; i++) {
         var p = list[i] || {};
         var accent = CARD_ACCENTS[i % CARD_ACCENTS.length];
-        var statusStr = String(p.status || "").trim();
-        var statusClass = statusStr.indexOf("सम्पन्न") !== -1 ? "pill-green" : (statusStr.indexOf("प्रस्तावित") !== -1 ? "pill-purple" : "pill-amber");
+        var stMeta = b6GetStatusMeta(p.status);
+        var pct = b6ClampPercent(p.progressPercent);
+        var fillClass = (pct >= 100 || stMeta.fillClass === "b6-fill-done") ? "b6-fill-done" : stMeta.fillClass;
+        var budgetVal = p.budget ? toNepaliDigits(p.budget) : "-";
+        var spentVal = p.spent ? toNepaliDigits(p.spent) : "-";
+        var remVal = p.remaining ? toNepaliDigits(p.remaining) : "-";
+        var lastUpd = String(p.lastUpdated || "").trim();
 
         html +=
           '<div class="neu-card dyn-card ' + accent + '">' +
-            '<h3 class="dyn-card-title">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(p.title || "योजना") + '</h3>' +
-            '<div class="dyn-badge-row">' +
-              (p.budget ? '<span class="dyn-pill pill-blue">💰 ' + escapeHtml(toNepaliDigits(p.budget)) + '</span>' : '') +
-              (statusStr ? '<span class="dyn-pill ' + statusClass + '">📌 ' + escapeHtml(statusStr) + '</span>' : '') +
+            '<div class="b6-card-head">' +
+              '<h3 class="dyn-card-title">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(p.title || "योजना") + '</h3>' +
+              '<span class="b6-status ' + stMeta.badgeClass + '">' + escapeHtml(stMeta.label) + '</span>' +
             '</div>' +
-            buildBulletsHtml(p.points) +
+
+            '<div class="b6-budget-grid">' +
+              '<div class="b6-budget-cell b6-cell-total">' +
+                '<div class="b6-budget-lbl">कुल बजेट</div>' +
+                '<div class="b6-budget-val">' + escapeHtml(budgetVal) + '</div>' +
+              '</div>' +
+              '<div class="b6-budget-cell b6-cell-spent">' +
+                '<div class="b6-budget-lbl">हालसम्म खर्च</div>' +
+                '<div class="b6-budget-val">' + escapeHtml(spentVal) + '</div>' +
+              '</div>' +
+              '<div class="b6-budget-cell b6-cell-rem">' +
+                '<div class="b6-budget-lbl">बाँकी</div>' +
+                '<div class="b6-budget-val">' + escapeHtml(remVal) + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="b6-progress-wrap">' +
+              '<div class="b6-progress-top">' +
+                '<span>कार्य प्रगति</span>' +
+                '<span class="b6-progress-pct">' + toNepaliDigits(pct) + '%</span>' +
+              '</div>' +
+              '<div class="b6-progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
+                '<div class="b6-progress-fill ' + fillClass + '" style="width:' + pct + '%;"></div>' +
+              '</div>' +
+              (lastUpd ? '<div class="b6-updated-meta">पछिल्लो अपडेट: ' + escapeHtml(toNepaliDigits(lastUpd)) + '</div>' : '') +
+            '</div>' +
+
+            '<div class="b6-points-section">' +
+              buildBulletsHtml(p.points) +
+              '<div class="b6-card-actions">' +
+                '<button type="button" class="neu-btn neu-btn-primary b6-detail-btn" onclick="openB6DetailModal(' + i + ')">विस्तृत हेर्नुहोस् →</button>' +
+              '</div>' +
+            '</div>' +
           '</div>';
       }
+
       container.innerHTML = html;
+    }
+
+    function openB6DetailModal(index) {
+      var p = b6ProgramsCache[index];
+      if (!p) return;
+
+      var backdrop = document.getElementById("b6-modal-backdrop");
+      var titleEl = document.getElementById("b6-modal-title");
+      var metaEl = document.getElementById("b6-modal-meta");
+      var bodyEl = document.getElementById("b6-modal-body");
+      if (!backdrop || !titleEl || !metaEl || !bodyEl) return;
+
+      var stMeta = b6GetStatusMeta(p.status);
+      var lastUpd = String(p.lastUpdated || "").trim();
+
+      titleEl.textContent = p.title || "आयोजना विवरण";
+      metaEl.innerHTML =
+        '<span class="b6-status ' + stMeta.badgeClass + '">' + escapeHtml(stMeta.label) + '</span>' +
+        (lastUpd ? '<span class="b6-modal-updated">पछिल्लो अपडेट: ' + escapeHtml(toNepaliDigits(lastUpd)) + '</span>' : '');
+
+      // Section A: उपभोक्ता समिति
+      var committeeHeading = String(p.committeeName || "").trim() || "उपभोक्ता समिति";
+      var committee = Array.isArray(p.committee) ? p.committee : [];
+      var secAHtml = '<div class="b6-sec"><h4 class="b6-sec-heading">' + escapeHtml(committeeHeading) + '</h4>';
+
+      if (committee.length) {
+        secAHtml +=
+          '<div class="b6-table-wrap">' +
+            '<table class="b6-table">' +
+              '<thead><tr>' +
+                '<th>नाम</th>' +
+                '<th>पद</th>' +
+                '<th>फोन</th>' +
+                '<th>कपी</th>' +
+              '</tr></thead>' +
+              '<tbody>';
+
+        for (var m = 0; m < committee.length; m++) {
+          var mem = committee[m] || {};
+          var phoneEn = cleanEnglishPhone(mem.phone);
+          secAHtml +=
+            '<tr>' +
+              '<td style="font-weight:700;">' + escapeHtml(mem.name || "-") + '</td>' +
+              '<td>' + escapeHtml(mem.role || "-") + '</td>' +
+              '<td>' + (phoneEn ? '<a href="tel:' + escapeHtml(phoneEn) + '" class="b6-phone-link">' + escapeHtml(phoneEn) + '</a>' : '-') + '</td>' +
+              '<td>' + (phoneEn ? '<button type="button" class="b6-copy-btn" onclick="b6CopyMemberPhone(this, \'' + escapeHtml(phoneEn) + '\')">कपी</button>' : '-') + '</td>' +
+            '</tr>';
+        }
+
+        secAHtml += '</tbody></table></div>';
+      } else {
+        secAHtml += '<div class="b6-exp-empty">उपभोक्ता समितिको विवरण अपडेट हुन बाँकी छ।</div>';
+      }
+      secAHtml += '</div>';
+
+      // Section B: खर्च विवरण (शीर्षकअनुसार)
+      var expenses = Array.isArray(p.expenses) ? p.expenses : [];
+      var budgetVal = p.budget ? toNepaliDigits(p.budget) : "-";
+      var spentVal = p.spent ? toNepaliDigits(p.spent) : "-";
+      var remVal = p.remaining ? toNepaliDigits(p.remaining) : "-";
+
+      var secBHtml = '<div class="b6-sec"><h4 class="b6-sec-heading b6-head-exp">खर्च विवरण (शीर्षकअनुसार)</h4>';
+
+      if (!expenses.length) {
+        secBHtml += '<div class="b6-exp-empty">खर्च विवरण सुरु हुन बाँकी छ (आयोजना कार्यान्वयनको चरणमा)।</div>';
+      } else {
+        secBHtml +=
+          '<div class="b6-table-wrap">' +
+            '<table class="b6-table b6-exp-table">' +
+              '<thead><tr>' +
+                '<th>खर्च शीर्षक</th>' +
+                '<th>मिति</th>' +
+                '<th>रकम</th>' +
+              '</tr></thead>' +
+              '<tbody>';
+
+        for (var e = 0; e < expenses.length; e++) {
+          var ex = expenses[e] || {};
+          var detailStr = String(ex.detail || "").trim();
+          var dateStr = String(ex.date || "").trim();
+          var amtStr = String(ex.amount || "").trim();
+
+          secBHtml +=
+            '<tr>' +
+              '<td>' +
+                '<span class="b6-exp-item">' + escapeHtml(ex.item || "-") + '</span>' +
+                (detailStr ? '<span class="b6-exp-detail">' + escapeHtml(detailStr) + '</span>' : '') +
+              '</td>' +
+              '<td style="white-space:nowrap;">' + escapeHtml(dateStr ? toNepaliDigits(dateStr) : "-") + '</td>' +
+              '<td class="b6-exp-amt">' + escapeHtml(amtStr ? toNepaliDigits(amtStr) : "-") + '</td>' +
+            '</tr>';
+        }
+
+        secBHtml += '</tbody></table></div>';
+        secBHtml +=
+          '<div class="b6-exp-summary">' +
+            '<div class="b6-exp-sum-row b6-sum-total"><span>कुल बजेट:</span><strong>' + escapeHtml(budgetVal) + '</strong></div>' +
+            '<div class="b6-exp-sum-row b6-sum-spent"><span>हालसम्म जम्मा खर्च:</span><strong>' + escapeHtml(spentVal) + '</strong></div>' +
+            '<div class="b6-exp-sum-row b6-sum-rem"><span>बाँकी रकम:</span><strong>' + escapeHtml(remVal) + '</strong></div>' +
+          '</div>';
+      }
+      secBHtml += '</div>';
+
+      bodyEl.innerHTML = secAHtml + secBHtml;
+      bodyEl.scrollTop = 0;
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeB6DetailModal() {
+      var backdrop = document.getElementById("b6-modal-backdrop");
+      if (backdrop) backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function b6CopyMemberPhone(btnEl, phoneRaw) {
+      var phone = cleanEnglishPhone(phoneRaw);
+      if (!phone) return;
+
+      function markCopied() {
+        if (btnEl) {
+          clearTimeout(btnEl._b6CopyTimer);
+          btnEl.textContent = "कपी भयो ✓";
+          btnEl.classList.add("b6-copied");
+          btnEl._b6CopyTimer = setTimeout(function () {
+            btnEl.textContent = "कपी";
+            btnEl.classList.remove("b6-copied");
+          }, 1500);
+        }
+        showToast("नम्बर कपी भयो!");
+      }
+
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = phone;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, 99999);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            markCopied();
+            return;
+          }
+        } catch (err) {}
+        showToast("कपी गर्न सकिएन।");
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(phone).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     /* ---------- BUTTON 7: वडा सीप बैंक (7/skill.json) ---------- */
