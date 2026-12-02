@@ -2844,7 +2844,7 @@
       { id: 22, title: "नागरिक चौतारी", icon: "🌳", live: true,  action: "dyn_22" },
       { id: 23, title: "वंशावली", icon: "🧬", live: true,  action: "dyn_23" },
       { id: 24, title: "खाद्य तथा तरकारी मूल्य", icon: "🛒", live: true,  action: "dyn_24" },
-      { id: 25, title: "खेलकुद सामग्रीहरू", icon: "⚽", live: false }
+      { id: 25, title: "खेलकुद सामग्रीहरू", icon: "⚽", live: true,  action: "dyn_25" }
     ];
 
     var WADAPATRA_CATEGORIES = [
@@ -3144,7 +3144,8 @@
       activeDynamicId: null,
       skillAllItems: [],
       bloodAllDonors: [],
-      bloodActiveGroup: "सबै"
+      bloodActiveGroup: "सबै",
+      sportAllItems: []
     };
 
     var NEPALI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
@@ -4609,7 +4610,8 @@
       21: { file: "21/class.json",     title: "कक्षा ५, ८ र १० लाइभ क्लास" },
       22: { file: "22/chautari.json",  title: "नागरिक चौतारी" },
       23: { file: "23/bansawali.json", title: "वंशावली" },
-      24: { file: "24/price.json",     title: "खाद्य तथा तरकारी मूल्य" }
+      24: { file: "24/price.json",     title: "खाद्य तथा तरकारी मूल्य" },
+      25: { file: "25/sport.json",     title: "खेलकुद सामग्रीहरू" }
     };
 
     var CARD_ACCENTS = ["", "accent-emerald", "accent-purple", "accent-amber", "accent-cyan", "accent-crimson"];
@@ -4719,6 +4721,7 @@
       if (id === 22) return renderBtn22Chautari(data, container);
       if (id === 23) return renderBtn23Bansawali(data, container);
       if (id === 24) return renderBtn24Price(data, container);
+      if (id === 25) return renderBtn25Sports(data, container);
       container.innerHTML = buildEmptyFallbackHtml();
     }
 
@@ -5229,127 +5232,68 @@
       container.innerHTML = html;
     }
 
-    /* ---------- BUTTON 21: कक्षा ५, ८ र १० लाइभ क्लास (21/class.json) ---------- */
-    function renderBtn21LiveClass(data, container) {
-      if (!data.objective && !data.status) {
-        container.innerHTML = buildEmptyFallbackHtml();
-        return;
-      }
-      var html = buildObjectiveBoxHtml(data.objective);
-      if (data.status) {
-        html +=
-          '<div class="neu-card status-hero-card">' +
-            '<div style="font-size:40px; margin-bottom:10px;">🎓</div>' +
-            '<div class="status-hero-badge">' + escapeHtml(data.status) + '</div>' +
-          '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    /* ---------- BUTTON 22: नागरिक चौतारी (22/chautari.json) ---------- */
-    function renderBtn22Chautari(data, container) {
-      var list = Array.isArray(data.videos) ? data.videos : [];
-      if (!data.objective && !list.length) {
-        container.innerHTML = buildEmptyFallbackHtml();
-        return;
-      }
-      var html = buildObjectiveBoxHtml(data.objective);
-      if (!list.length) {
-        html += buildEmptyFallbackHtml();
-        container.innerHTML = html;
-        return;
-      }
-      for (var i = 0; i < list.length; i++) {
-        var v = list[i] || {};
-        var accent = CARD_ACCENTS[i % CARD_ACCENTS.length];
-        var yt = String(v.youtube || "").trim();
-        var fb = String(v.facebook || "").trim();
-        var hasYt = isValidHttpUrl(yt);
-        var hasFb = isValidHttpUrl(fb);
-
-        html +=
-          '<div class="neu-card dyn-card ' + accent + '">' +
-            '<h3 class="dyn-card-title">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(v.title || "भिडियो") + '</h3>' +
-            (v.description ? '<p class="about-para" style="font-size:14.5px; margin-bottom:11px;">' + escapeHtml(v.description) + '</p>' : '');
-
-        if (hasYt || hasFb) {
-          var cols = (hasYt && hasFb) ? "repeat(2, minmax(0, 1fr))" : "1fr";
-          html += '<div style="display:grid; grid-template-columns:' + cols + '; gap:9px;">';
-          if (hasYt) {
-            html += '<a href="' + escapeHtml(yt) + '" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-youtube" style="padding:10px 8px; font-size:13px;">▶ YouTube मा हेर्नुहोस्</a>';
-          }
-          if (hasFb) {
-            html += '<a href="' + escapeHtml(fb) + '" target="_blank" rel="noopener noreferrer" class="neu-btn neu-btn-facebook" style="padding:10px 8px; font-size:13px;">📘 Facebook मा हेर्नुहोस्</a>';
-          }
-          html += '</div>';
-        }
-
-        html += '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    /* ---------- BUTTON 23: वंशावली (23/bansawali.json) ---------- */
-    function renderBtn23Bansawali(data, container) {
-      var url = String(data.redirectUrl || "").trim();
-      if (!data.objective && !url) {
-        container.innerHTML = buildEmptyFallbackHtml();
-        return;
-      }
-      var html = buildObjectiveBoxHtml(data.objective);
-      var hasValidLink = isValidHttpUrl(url);
-
-      html += '<div class="neu-card dyn-card accent-emerald" style="text-align:center;">';
-      if (hasValidLink) {
-        html +=
-          '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="neu-btn bansawali-cta-btn">' +
-            '🌳 वंशावली पेज खोल्नुहोस्' +
-          '</a>';
-      } else {
-        html +=
-          '<button type="button" class="neu-btn bansawali-cta-btn" onclick="showToast(\'वंशावली पेजको लिङ्क चाँडै अपडेट गरिनेछ।\')">' +
-            '🌳 वंशावली पेज खोल्नुहोस्' +
-          '</button>';
-      }
-      html += '</div>';
-      container.innerHTML = html;
-    }
-
-    /* ---------- BUTTON 24: खाद्य तथा तरकारी मूल्य (24/price.json) ---------- */
-    function renderBtn24Price(data, container) {
+    /* ---------- BUTTON 25: खेलकुद सामग्रीहरू (25/sport.json + optional 25/{id}.jpg/.png) ---------- */
+    function renderBtn25Sports(data, container) {
       var list = Array.isArray(data.items) ? data.items : [];
       if (!data.objective && !list.length) {
         container.innerHTML = buildEmptyFallbackHtml();
         return;
       }
-      var html = buildObjectiveBoxHtml(data.objective);
-      if (data.updatedDate) {
-        html += '<div class="updated-date-bar">📅 अद्यावधिक मिति: ' + escapeHtml(toNepaliDigits(data.updatedDate)) + '</div>';
-      }
+      state.sportAllItems = list;
+
+      var html =
+        buildObjectiveBoxHtml(data.objective) +
+        '<div class="neu-inset search-box" style="margin-bottom:13px;">' +
+          '<span>🔍</span>' +
+          '<input id="sport-search-input" type="text" placeholder="खेलकुद सामग्री वा टोल खोज्नुहोस्..." autocomplete="off" />' +
+        '</div>' +
+        '<div id="sport-cards-wrap"></div>';
+
+      container.innerHTML = html;
+      renderSportCards("");
+      document.getElementById("sport-search-input").addEventListener("input", function () {
+        renderSportCards(this.value);
+      });
+    }
+
+    function renderSportCards(query) {
+      var wrap = document.getElementById("sport-cards-wrap");
+      if (!wrap) return;
+      var q = (query || "").trim().toLowerCase();
+      var list = state.sportAllItems.filter(function (it) {
+        if (!q) return true;
+        return (
+          String(it.name || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.availableAt || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.qty || "").toLowerCase().indexOf(q) !== -1 ||
+          String(it.note || "").toLowerCase().indexOf(q) !== -1
+        );
+      });
+
       if (!list.length) {
-        html += buildEmptyFallbackHtml();
-        container.innerHTML = html;
+        wrap.innerHTML = '<div class="neu-card state-box">' + (state.sportAllItems.length ? 'खोजिएको खेलकुद सामग्री वा टोल भेटिएन।' : 'विवरण चाँडै अपडेट गरिनेछ।') + '</div>';
         return;
       }
 
-      html +=
-        '<div class="table-scroll-wrap">' +
-          '<table class="data-table">' +
-            '<thead><tr><th>वस्तु</th><th>एकाइ</th><th>मूल्य</th></tr></thead>' +
-            '<tbody>';
-
+      var html = "";
       for (var i = 0; i < list.length; i++) {
         var it = list[i] || {};
-        html +=
-          '<tr>' +
-            '<td style="font-weight:700;">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(it.name || "-") + '</td>' +
-            '<td><span class="dyn-pill pill-cyan">' + escapeHtml(it.unit || "-") + '</span></td>' +
-            '<td style="font-weight:800; color:#15803d; white-space:nowrap;">' + escapeHtml(it.price ? toNepaliDigits(it.price) : "-") + '</td>' +
-          '</tr>';
-      }
+        var accent = CARD_ACCENTS[i % CARD_ACCENTS.length];
+        var imgId = (it.id !== undefined && it.id !== null && String(it.id).trim() !== "") ? it.id : (i + 1);
+        var qtyStr = String(it.qty || "").trim();
+        var availStr = String(it.availableAt || "").trim();
+        var noteStr = String(it.note || "").trim();
 
-      html += '</tbody></table></div>';
-      container.innerHTML = html;
+        html +=
+          '<div class="neu-card dyn-card ' + accent + '">' +
+            '<h3 class="dyn-card-title">' + toNepaliDigits(i + 1) + '. ' + escapeHtml(it.name || "खेलकुद सामग्री") + '</h3>' +
+            (qtyStr ? '<div class="dyn-badge-row"><span class="dyn-pill pill-blue">📦 परिमाण: ' + escapeHtml(toNepaliDigits(qtyStr)) + '</span></div>' : '') +
+            (availStr ? '<div class="dyn-subtitle-box sub-emerald">📍 उपलब्ध स्थान: ' + escapeHtml(availStr) + '</div>' : '') +
+            (noteStr ? '<div class="dyn-subtitle-box sub-amber">📝 प्रयोग र फिर्ता नियम: ' + escapeHtml(noteStr) + '</div>' : '') +
+            buildSmartImageHtml("25", imgId, it.name, false) +
+          '</div>';
+      }
+      wrap.innerHTML = html;
     }
 
     /* ==========================================================================
