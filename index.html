@@ -694,6 +694,33 @@
       margin-top: 2px;
     }
 
+    /* Button 0 Hero Variant (Distinct Emerald-Teal Highway Theme + Animated Edge) */
+    .btn-road-hero {
+      background-image:
+        linear-gradient(135deg, #047857 0%, #0d9488 55%, #0284c7 100%),
+        var(--edge-rainbow);
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.28);
+    }
+
+    /* Embedded Page Viewer Frame (For 0/road.html) */
+    .road-frame-wrap {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--flat-shadow);
+    }
+
+    .road-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 76vh;
+      min-height: 460px;
+      border: none;
+      background: #ffffff;
+    }
+
     /* 2-Column Scrollable Grid: Colorful Animated 2x2 Tiles + Single Bright Centered Buttons */
     .home-grid {
       display: grid;
@@ -2822,6 +2849,22 @@
       <!-- Current Nepali (BS 2083) Month, Day & Weekday Banner (Asia/Kathmandu) -->
       <div id="nepali-date" aria-live="polite"></div>
 
+      <!-- Button 0: Chhela-Durgabhawani-Dhungepani Provincial Highway Feasibility -->
+      <button
+        id="home-btn-0"
+        type="button"
+        class="neu-btn neu-btn-primary btn-primary-hero btn-road-hero"
+        onclick="openRoadProject()"
+      >
+        <div class="btn-primary-hero-left">
+          <div class="hero-icon-badge">🏔️</div>
+          <div>
+            <div class="btn-primary-hero-title">०. छेला-दुर्गभवानी-ढुंगेपानी</div>
+            <div class="btn-primary-hero-sub">प्रदेशिक सहायक मार्ग सम्भाव्यता</div>
+          </div>
+        </div>
+      </button>
+
       <!-- Button 1: Top-Centered Full-Width Bright Citizen Charter -->
       <button
         id="home-btn-1"
@@ -2895,7 +2938,24 @@
     </section>
 
     <!-- ========================================================================
-         SCREEN 1B: BUTTON 1 — SERVICE DETAIL (8-SECTION PARSER FOR data/N.json)
+         SCREEN 0: BUTTON 0 — CHHELA-DURGABHAWANI-DHUNGEPANI (0/road.html)
+         ======================================================================== -->
+    <section id="screen-road" class="screen">
+      <div class="neu-card sub-topbar">
+        <button type="button" class="neu-btn back-chip" onclick="goBack()">← फर्कनुहोस्</button>
+        <div class="sub-title">छेला-दुर्गभवानी-ढुंगेपानी</div>
+        <a href="0/road.html" target="_blank" rel="noopener noreferrer" class="neu-btn back-chip" title="पूरा स्क्रिनमा खोल्नुहोस्">↗</a>
+      </div>
+
+      <div id="road-viewer-body"></div>
+
+      <div class="bottom-back-wrap">
+        <button type="button" class="neu-btn bottom-back-btn" onclick="goBack()">← गृहपृष्ठमा फर्कनुहोस्</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SCREEN 1A: BUTTON 1 — SARBAJANIK WADAPATRA (LIST & FILTER)
          ======================================================================== -->
     <section id="screen-wadapatra-detail" class="screen">
       <div class="neu-card sub-topbar">
@@ -3263,7 +3323,7 @@
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbylVwoy6IwEiaF3vGOdIWHkf2BZ96_Ua9ec6bIshOpiDlcWG-y2Tf1dqEI3w7YuDjkx/exec",
 
       // Ward WhatsApp Group Invite Link
-      WHATSAPP_LINK: "https://chat.whatsapp.com/HK6xTeRUiW0Ke27Cjun7NB?s=cl&p=a&iam=2",
+      WHATSAPP_LINK: "https://chat.whatsapp.com/GaitPAX7C45I6XAlY8RyQG?s=cl&p=a&iam=2",
 
       // Fallback Map Location for Button 2 (Overridden if MAP_COORDS is inside 2/intro.json)
       DEFAULT_MAP_LABEL: "दशरथचन्द न.पा. वडा नं. ०३ कार्यालय (दुर्गाभवानी, बैतडी)",
@@ -3922,7 +3982,16 @@
     function renderHomeGrid(filterQuery) {
       var q = (filterQuery || "").trim().toLowerCase();
       var container = document.getElementById("home-grid");
+      var btn0 = document.getElementById("home-btn-0");
       var btn1 = document.getElementById("home-btn-1");
+
+      if (btn0) {
+        if (q && "०. छेला-दुर्गभवानी-ढुंगेपानी प्रदेशिक सहायक मार्ग सम्भाव्यता road".indexOf(q) === -1 && q !== "0" && q !== "०") {
+          btn0.style.display = "none";
+        } else {
+          btn0.style.display = "flex";
+        }
+      }
 
       if (q && "१. नागरिक बडापत्र वडापत्र".indexOf(q) === -1 && q !== "1" && q !== "१") {
         btn1.style.display = "none";
@@ -4165,6 +4234,36 @@
         '</div>';
         openModal("📢 ताजा सूचनाहरू", html);
       });
+    }
+
+    /* ==========================================================================
+       8B. BUTTON 0: CHHELA-DURGABHAWANI-DHUNGEPANI (LOADS & RUNS 0/road.html)
+       ========================================================================== */
+    function openRoadProject() {
+      showScreen("screen-road");
+      var bodyEl = document.getElementById("road-viewer-body");
+      bodyEl.innerHTML = '<div class="neu-card state-box"><div class="spinner"></div>विवरण लोड हुँदैछ...</div>';
+
+      fetch("0/road.html")
+        .then(function (res) {
+          if (!res.ok) throw new Error("NOT_FOUND");
+          return res.text();
+        })
+        .then(function (htmlText) {
+          if (!htmlText || !htmlText.trim()) throw new Error("EMPTY");
+          bodyEl.innerHTML =
+            '<div class="road-frame-wrap">' +
+              '<iframe id="road-project-iframe" src="0/road.html" title="छेला-दुर्गभवानी-ढुंगेपानी - प्रदेशिक सहायक मार्ग सम्भाव्यता" loading="eager"></iframe>' +
+            '</div>';
+        })
+        .catch(function () {
+          bodyEl.innerHTML =
+            '<div class="neu-card state-box">' +
+              '<div style="font-size:34px; margin-bottom:8px;">🛣️</div>' +
+              '<div style="color:#111827; font-size:15.5px; font-weight:700; margin-bottom:6px;">प्रदेशिक सहायक मार्ग सम्भाव्यता विवरण चाँडै अपडेट गरिनेछ।</div>' +
+              '<div style="font-size:13px;">(फाइल <strong>0/road.html</strong> अपलोड भएपछि यहाँ स्वतः खुल्नेछ।)</div>' +
+            '</div>';
+        });
     }
 
     /* ==========================================================================
