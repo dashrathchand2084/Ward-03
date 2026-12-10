@@ -56,10 +56,12 @@
       transform: scale(1.15);
     }
 
-    /* Full-Width Mobile 9:16 Portrait Broadcast Stage */
+    /* Edge-to-Edge Full-Screen Mobile 9:16 Portrait Broadcast Stage */
     .stage-container {
       background: #060a12;
       aspect-ratio: 9 / 16;
+      width: 100%;
+      max-height: 94svh;
       box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(148, 163, 184, 0.22);
     }
 
@@ -67,7 +69,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       touch-action: pan-y;
     }
 
@@ -92,31 +94,13 @@
   <!-- Toast Notification Banner (No alert() used anywhere) -->
   <div id="toastContainer" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- Mobile-First Single-Column Vertical Scroll Shell -->
-  <main class="w-full max-w-[480px] mx-auto px-3 pt-3 pb-10 flex flex-col gap-4">
+  <!-- Full-Screen Mobile Vertical Scroll Shell (Map starts right at the top to fit full screen!) -->
+  <main class="w-full max-w-[540px] mx-auto px-0 sm:px-2 pt-0 sm:pt-2 pb-10 flex flex-col gap-3.5">
 
-    <!-- 1. Compact Mobile Title Header (Road Name & Sub-Name Only) -->
-    <header class="glass-panel rounded-2xl p-4 text-center space-y-1.5">
-      <div class="flex flex-wrap items-center justify-center gap-1.5">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40">
-          सुदूरपश्चिम प्रदेश • बैतडी
-        </span>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">
-          प्रस्तावित प्रदेश सहायक मार्ग
-        </span>
-      </div>
-      <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-snug">
-        छेला-दुर्गाभवानी-ढुंगेपानी
-      </h1>
-      <p class="text-xs sm:text-[13px] font-semibold text-amber-200/95 leading-relaxed">
-        दशरथचन्द नगरपालिका र दोगडाकेदार गाउँपालिकाको संयुक्त समन्वयमा सम्भावित प्रस्तावित सडक प्रदेश सहायक मार्ग बन्ने
-      </p>
-    </header>
-
-    <!-- 2. Full-Width 9:16 Portrait Satellite Map Animation Box -->
+    <!-- 1. Full-Screen 9:16 Portrait Satellite Map Animation Box (No top header blocking view!) -->
     <section class="w-full flex flex-col gap-3">
-      <div class="stage-container relative w-full rounded-2xl overflow-hidden">
-        <!-- True HD 9:16 Portrait Canvas (900 x 1600) with closer zoomed view & pinch-to-zoom -->
+      <div class="stage-container relative w-full rounded-none sm:rounded-2xl overflow-hidden">
+        <!-- True HD 9:16 Portrait Canvas (900 x 1600) enlarged edge-to-edge -->
         <canvas id="mapCanvas" width="900" height="1600"></canvas>
 
         <!-- Recording Indicator Pill -->
@@ -133,7 +117,7 @@
             </svg>
           </button>
           <button id="btnZoomReset" type="button" class="w-10 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-700 text-[10.5px] font-extrabold text-sky-300 border border-slate-700/60 transition active:scale-95" title="Reset Zoom">
-            <span id="zoomLevelText">1.0x</span>
+            <span id="zoomLevelText">1.6x</span>
           </button>
           <button id="btnZoomOut" type="button" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-sky-500 hover:text-slate-950 text-white flex items-center justify-center transition active:scale-90 border border-slate-700/70" title="Zoom Out">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
@@ -144,7 +128,7 @@
       </div>
 
       <!-- Mobile Touch-Friendly Playback Controls & Download MP4 (9:16) Button -->
-      <div class="glass-panel w-full p-3.5 rounded-2xl flex flex-col gap-3">
+      <div class="glass-panel mx-1.5 sm:mx-0 p-3.5 rounded-2xl flex flex-col gap-3">
         <div class="flex items-center gap-2.5">
           <button id="btnPlayPause" class="flex-shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold shadow-lg shadow-sky-500/25 transition active:scale-95" title="Play / Pause">
             <svg id="iconPlay" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -174,16 +158,32 @@
       </div>
     </section>
 
-    <!-- 3. LEGAL BASIS & ACTION PLAN DOCUMENT CARD DIRECTLY BELOW THE MAP ANIMATION BOX -->
-    <section class="bg-white rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl border border-slate-200 border-t-4 border-t-rose-700">
-      <!-- Main Document Title (Deep Crimson Color) -->
-      <div class="pb-3 border-b border-slate-200">
-        <h2 class="text-base sm:text-lg font-black text-rose-800 leading-snug">
-          छेला–दुर्गाभवानी–ढुंगेपानी सडक: प्रादेशिक सहायक मार्ग बन्ने कानुनी आधार तथा कार्ययोजना
-        </h2>
+    <!-- 2. Road Name & Sub-Name Card Below the Map -->
+    <header class="glass-panel mx-1.5 sm:mx-0 rounded-2xl p-4 text-center space-y-1.5">
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40">
+          सुदूरपश्चिम प्रदेश • बैतडी
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+          प्रस्तावित प्रदेश सहायक मार्ग
+        </span>
       </div>
+      <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-snug">
+        छेला-दुर्गाभवानी-ढुंगेपानी
+      </h1>
+      <p class="text-xs sm:text-[13px] font-semibold text-amber-200/95 leading-relaxed">
+        दशरथचन्द नगरपालिका र दोगडाकेदार गाउँपालिकाको संयुक्त समन्वयमा सम्भावित प्रस्तावित सडक प्रदेश सहायक मार्ग बन्ने
+      </p>
+    </header>
 
-      <!-- Subtitle 1 (Deep Royal Blue) + Pure Black Main Body -->
+    <!-- 3. LEGAL BASIS & ACTION PLAN DOCUMENT CARD DIRECTLY BELOW THE MAP ANIMATION BOX -->
+    <section class="bg-white mx-1.5 sm:mx-0 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl border border-slate-200 border-t-4 border-t-rose-700">
+      <!-- Main Document Title (Deep Crimson) -->
+      <h2 class="text-base sm:text-lg font-black text-rose-800 leading-snug border-b border-slate-200 pb-2.5">
+        छेला–दुर्गाभवानी–ढुंगेपानी सडक: प्रादेशिक सहायक मार्ग बन्ने कानुनी आधार तथा कार्ययोजना
+      </h2>
+
+      <!-- Subtitle 1 (Royal Blue) + Pure Black Main Body -->
       <div class="space-y-2">
         <h3 class="text-sm sm:text-[15px] font-extrabold text-blue-800 leading-snug">
           १. आयोजनाको संक्षिप्त तथ्य र रणनीतिक महत्त्व
@@ -276,7 +276,7 @@
     </section>
 
     <!-- 4. Live Round-Trip Telemetry & Elevation Profile Card (Vertical Scroll) -->
-    <section class="glass-panel rounded-2xl p-4">
+    <section class="glass-panel mx-1.5 sm:mx-0 rounded-2xl p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-200">
           लाइभ दोहोरो यात्रा विश्लेषण
@@ -396,7 +396,7 @@
     </section>
 
     <!-- 5. Hilly Elevation Speed Calibration & Video Tuning (Vertical Scroll) -->
-    <section class="glass-panel rounded-2xl p-4 flex flex-col gap-3.5">
+    <section class="glass-panel mx-1.5 sm:mx-0 rounded-2xl p-4 flex flex-col gap-3.5">
       <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-200">
         गति र भिडियो सेटिङ (Calibration)
       </h2>
@@ -469,10 +469,12 @@
       'use strict';
 
       // =========================================================================
-      // 1. CANVAS & DOM REFERENCES
+      // 1. DOM ELEMENT REFERENCES
       // =========================================================================
       const canvas = document.getElementById('mapCanvas');
       const ctx = canvas.getContext('2d');
+      const elevChartCanvas = document.getElementById('elevChartCanvas');
+      const elevCtx = elevChartCanvas ? elevChartCanvas.getContext('2d') : null;
 
       const btnPlayPause = document.getElementById('btnPlayPause');
       const iconPlay = document.getElementById('iconPlay');
@@ -486,66 +488,63 @@
       const btnRecordLabel = document.getElementById('btnRecordLabel');
       const recDotIcon = document.getElementById('recDotIcon');
       const recordingOverlay = document.getElementById('recordingOverlay');
-      const satelliteStatusText = document.getElementById('satelliteStatusText');
 
       const btnZoomIn = document.getElementById('btnZoomIn');
       const btnZoomOut = document.getElementById('btnZoomOut');
       const btnZoomReset = document.getElementById('btnZoomReset');
       const zoomLevelText = document.getElementById('zoomLevelText');
 
-      const inputStraightSpeed = document.getElementById('inputStraightSpeed');
-      const inputDownhillSpeed = document.getElementById('inputDownhillSpeed');
-      const inputUphillSpeed = document.getElementById('inputUphillSpeed');
-      const redAvgSpeedBadge = document.getElementById('redAvgSpeedBadge');
-      const sliderDuration = document.getElementById('sliderDuration');
-      const durationValueLabel = document.getElementById('durationValueLabel');
-      const sliderJeepScale = document.getElementById('sliderJeepScale');
-      const jeepScaleLabel = document.getElementById('jeepScaleLabel');
-
-      const chkShowVillages = document.getElementById('chkShowVillages');
-      const chkPriorityLabels = document.getElementById('chkPriorityLabels');
-
-      const elevChartCanvas = document.getElementById('elevChartCanvas');
-      const elevCtx = elevChartCanvas ? elevChartCanvas.getContext('2d') : null;
-
-      // Telemetry DOM nodes
       const racePhaseBadge = document.getElementById('racePhaseBadge');
       const j1TitleText = document.getElementById('j1TitleText');
       const j2TitleText = document.getElementById('j2TitleText');
       const redStatusPill = document.getElementById('redStatusPill');
       const blueStatusPill = document.getElementById('blueStatusPill');
+
       const hudRedDist = document.getElementById('hudRedDist');
       const hudRedSpeed = document.getElementById('hudRedSpeed');
       const hudRedElev = document.getElementById('hudRedElev');
-      const hudRedAvgSpeed = document.getElementById('hudRedAvgSpeed');
-      const hudRedVillageNow = document.getElementById('hudRedVillageNow');
-      const hudRedTime = document.getElementById('hudRedTime');
       const hudRedEta = document.getElementById('hudRedEta');
+      const hudRedTime = document.getElementById('hudRedTime');
+      const hudRedAvgSpeed = document.getElementById('hudRedAvgSpeed');
       const hudRedBar = document.getElementById('hudRedBar');
+      const hudRedVillageNow = document.getElementById('hudRedVillageNow');
+
       const hudBlueDist = document.getElementById('hudBlueDist');
       const hudBlueSpeed = document.getElementById('hudBlueSpeed');
       const hudBlueTime = document.getElementById('hudBlueTime');
       const hudBlueEta = document.getElementById('hudBlueEta');
       const hudBlueBar = document.getElementById('hudBlueBar');
+
       const ambStatusPill = document.getElementById('ambStatusPill');
       const ambDetailText = document.getElementById('ambDetailText');
       const savingsSummaryText = document.getElementById('savingsSummaryText');
 
+      const inputStraightSpeed = document.getElementById('inputStraightSpeed');
+      const inputDownhillSpeed = document.getElementById('inputDownhillSpeed');
+      const inputUphillSpeed = document.getElementById('inputUphillSpeed');
+      const redAvgSpeedBadge = document.getElementById('redAvgSpeedBadge');
+
+      const sliderDuration = document.getElementById('sliderDuration');
+      const durationValueLabel = document.getElementById('durationValueLabel');
+      const sliderJeepScale = document.getElementById('sliderJeepScale');
+      const jeepScaleLabel = document.getElementById('jeepScaleLabel');
+      const chkShowVillages = document.getElementById('chkShowVillages');
+      const chkPriorityLabels = document.getElementById('chkPriorityLabels');
+      const satelliteStatusText = document.getElementById('satelliteStatusText');
+
       // =========================================================================
-      // 2. ZOOMED-IN 9:16 BEST-VIEW MAP FRAMING (FINGER-SAFE & CRISP)
-      //    Eliminates excess top dead space so the entire route loop & villages
-      //    look enlarged and crisp while keeping ढुङ्गेपानी, सत्बाँज, छेला & शाहिलेक clear.
+      // 2. FULL-SCREEN ENLARGED 9:16 MAP FRAMING (FITS ENTIRE SCREEN EDGE-TO-EDGE)
+      //    Removes top dead space now that the initial dialogue box is gone so
+      //    the full route loop, villages & highways fill the entire 9:16 screen.
       // =========================================================================
       function getMapRect() {
-        const padLeft = 48;    // Clean left room for ढुङ्गेपानी & outward projecting NH66 highway
-        const padRight = 46;   // Clean right room for सत्बाँज & outward projecting NH03 highway
-        const padTop = 104;    // Eliminates dead top gap (loop top ny=0.18 lands cleanly at y~350 below HUD)
-        const padBottom = 110; // Finger-safe bottom room for छेला & NH03 Shahilek exit road
+        const padLeft = 18;   // Edge-to-edge fit while keeping NH66 shield & ढुङ्गेपानी crisp
+        const padRight = 18;  // Edge-to-edge fit while keeping NH03 shield & सत्बाँज crisp
         return {
           x: padLeft,
-          y: padTop,
+          y: -215,            // Lifts top of loop (देउलेक ny=0.165) right up to y≈64px
           w: canvas.width - padLeft - padRight,
-          h: canvas.height - padTop - padBottom
+          h: 1690             // Stretches bottom (छेला y≈1400px, शाहिलेक y≈1522px) cleanly across full 1600px height
         };
       }
 
@@ -942,6 +941,16 @@
       // =========================================================================
       // 5. APPLICATION STATE (2-PHASE OPPOSITE-PATH ROUND TRIP)
       // =========================================================================
+      // Precise Initial 5-Second Red-Road Focus Camera (matches uploaded 1.6x standard focus frame)
+      // Frames: ढुङ्गेपानी (top-left) + Hatraj (top-right) down to छेला / SHAHILEK (bottom)
+      const INTRO_FOCUS_CAMERA = {
+        zoom: 1.56,
+        panX: 228,
+        panY: -432,
+        holdSec: 5.0,       // Exact 5.0 seconds locked on the focused Red Road corridor
+        transitionSec: 1.2  // Smooth 1.2s return back to original 1.0x full map after 5s
+      };
+
       const state = {
         satelliteCanvas: null,
         satelliteLoadedCount: 0,
@@ -958,12 +967,13 @@
         jeepScale: 1.30,
         showVillages: true,
         showPriorityLabels: true,
-        // Interactive Pinch-to-Zoom & Pan Camera State
-        viewZoom: 1.0,
+        // Interactive Pinch-to-Zoom & Pan Camera State (initialized to 5s intro focus view)
+        viewZoom: INTRO_FOCUS_CAMERA.zoom,
         minZoom: 0.85,
         maxZoom: 3.5,
-        viewPanX: 0,
-        viewPanY: 0,
+        viewPanX: INTRO_FOCUS_CAMERA.panX,
+        viewPanY: INTRO_FOCUS_CAMERA.panY,
+        userCameraOverride: false, // Becomes true only when user manually taps +/-/reset or pinches
         // Recording state
         isRecording: false,
         mediaRecorder: null,
@@ -972,6 +982,41 @@
         particles: [],
         lastTimestamp: 0
       };
+
+      function easeInOutCubic(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+
+      // Automatically holds the exact focused Red Road view for the initial 5.0 seconds,
+      // then smoothly zooms back out to the original 1.0x full map (unless user manually zoomed).
+      function applyIntroFocusCamera() {
+        if (state.userCameraOverride) return;
+
+        const t = state.elapsedSec;
+        const { zoom, panX, panY, holdSec, transitionSec } = INTRO_FOCUS_CAMERA;
+
+        if (t <= holdSec) {
+          state.viewZoom = zoom;
+          state.viewPanX = panX;
+          state.viewPanY = panY;
+        } else if (t < holdSec + transitionSec) {
+          const p = easeInOutCubic((t - holdSec) / transitionSec);
+          state.viewZoom = zoom + (1.0 - zoom) * p;
+          state.viewPanX = panX * (1 - p);
+          state.viewPanY = panY * (1 - p);
+        } else {
+          state.viewZoom = 1.0;
+          state.viewPanX = 0;
+          state.viewPanY = 0;
+        }
+
+        if (zoomLevelText) {
+          zoomLevelText.textContent = `${state.viewZoom.toFixed(1)}x`;
+        }
+        // Keep vertical page scrolling smooth during auto-focus; 2-finger pinch & +/- buttons still work anytime
+        canvas.style.touchAction = 'pan-y';
+      }
 
       function clampCameraPan() {
         const W = canvas.width;
@@ -987,11 +1032,12 @@
         if (zoomLevelText) {
           zoomLevelText.textContent = `${state.viewZoom.toFixed(1)}x`;
         }
-        // Allow smooth mobile page scroll when at 1.0x; capture 1-finger pan when zoomed in!
-        canvas.style.touchAction = state.viewZoom > 1.02 ? 'none' : 'pan-y';
+        // Allow smooth mobile page scroll when at 1.0x or during auto-focus; capture 1-finger pan when manually zoomed in!
+        canvas.style.touchAction = (state.userCameraOverride && state.viewZoom > 1.02) ? 'none' : 'pan-y';
       }
 
       function zoomAtCanvasPoint(targetZoom, focalCanvasX, focalCanvasY) {
+        state.userCameraOverride = true;
         const oldZoom = state.viewZoom;
         const newZoom = Math.max(state.minZoom, Math.min(state.maxZoom, targetZoom));
         if (Math.abs(newZoom - oldZoom) < 0.0001) return;
@@ -1015,6 +1061,7 @@
       }
 
       function resetCameraView() {
+        state.userCameraOverride = true;
         state.viewZoom = 1.0;
         state.viewPanX = 0;
         state.viewPanY = 0;
@@ -1023,10 +1070,10 @@
 
       function getPhaseTiming() {
         const T = state.totalVideoSec;
-        const p1End = T * 0.39;          // Phase 1: ढुङ्गेपानी -> छेला
-        const midHoldEnd = T * 0.47;     // Top Summary Dialogue Box pause
-        const p2End = T * 0.86;          // Phase 2: Opposite-Path Return छेला -> ढुङ्गेपानी
-        const finalEnd = T;              // Center Summary Dialogue Box Finale
+        const p1End = T * 0.36;          // Phase 1: ढुङ्गेपानी -> छेला (100% full-screen clean map)
+        const midHoldEnd = T * 0.40;     // Brief arrival pause at छेला before opposite-path return
+        const p2End = T * 0.78;          // Phase 2: Opposite-Path Return + Ambulance to Shahilek
+        const finalEnd = T;              // Full-Screen 9:16 Big-Text Summary Dialogue Finale (~22% hold)
         return { p1End, midHoldEnd, p2End, finalEnd };
       }
 
@@ -1078,7 +1125,7 @@
         centerLon: 80.4845,
         zoom: 14,
         rotationDeg: -62,
-        scaleFactor: 1.24
+        scaleFactor: 1.48
       };
 
       function latLonToTileFloat(lat, lon, zoom) {
@@ -1135,8 +1182,8 @@
         const worldCenterY = centerTile.y * 256;
         const rad = (rotationDeg * Math.PI) / 180;
 
-        // 13x13 tile grid fills the entire 900x1600 portrait canvas seamlessly even when zoomed/panned
-        const radius = 6;
+        // 15x15 tile grid fills the entire enlarged 900x1600 portrait canvas seamlessly
+        const radius = 7;
         const tiles = [];
         for (let dy = -radius; dy <= radius; dy++) {
           for (let dx = -radius; dx <= radius; dx++) {
@@ -1938,7 +1985,7 @@
           ctx.font = '800 11.5px Inter, sans-serif';
           const tw = ctx.measureText(badgeText).width;
           const bx = Math.max(10, Math.min(canvas.width - (tw + 16) - 10, px - (tw + 16) / 2));
-          const by = Math.max(272, py - 40 * scale);
+          const by = Math.max(20, py - 40 * scale);
           ctx.fillStyle = 'rgba(10, 15, 28, 0.93)';
           ctx.strokeStyle = accentColor === 'red' ? '#f87171' : '#60a5fa';
           ctx.lineWidth = 1.7;
@@ -2096,7 +2143,7 @@
           ctx.font = '900 11px "Noto Sans Devanagari", Inter, sans-serif';
           const tw = ctx.measureText(badgeText).width;
           const bx = Math.max(10, Math.min(canvas.width - (tw + 16) - 10, px - (tw + 16) / 2));
-          const by = Math.max(272, py - 42 * scale);
+          const by = Math.max(20, py - 42 * scale);
           ctx.fillStyle = redLit ? 'rgba(127, 29, 29, 0.94)' : 'rgba(12, 74, 110, 0.94)';
           ctx.strokeStyle = redLit ? '#fca5a5' : '#7dd3fc';
           ctx.lineWidth = 1.8;
@@ -2325,323 +2372,277 @@
         ctx.restore();
       }
 
+      // MEDIUM-BIG IN-MAP ROAD LENGTH CALLOUTS FOR RED (16km Max) & BLUE (34 Km) ROADS
+      function drawRoadLengthCallouts() {
+        const drawCallout = (text, cx, cy, targetX, targetY, bgFill, borderStroke, dotColor) => {
+          ctx.save();
+          ctx.font = '900 21.5px "Noto Sans Devanagari", Inter, sans-serif';
+          const tw = ctx.measureText(text).width;
+          const padX = 18;
+          const boxW = tw + padX * 2;
+          const boxH = 46;
+          const bx = Math.max(12, Math.min(canvas.width - boxW - 12, cx - boxW / 2));
+          const by = cy - boxH / 2;
+
+          // Sleek pointer line linking label cleanly to the road
+          const anchorX = targetX < bx ? bx : (targetX > bx + boxW ? bx + boxW : bx + boxW / 2);
+          const anchorY = targetY < by ? by : (targetY > by + boxH ? by + boxH : by + boxH / 2);
+
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.82)';
+          ctx.lineWidth = 6.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(anchorX, anchorY);
+          ctx.lineTo(targetX, targetY);
+          ctx.stroke();
+
+          ctx.strokeStyle = borderStroke;
+          ctx.lineWidth = 3.0;
+          ctx.beginPath();
+          ctx.moveTo(anchorX, anchorY);
+          ctx.lineTo(targetX, targetY);
+          ctx.stroke();
+
+          // Glowing road anchor dot
+          ctx.fillStyle = dotColor;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(targetX, targetY, 6.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Medium-big high-contrast callout pill
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = bgFill;
+          ctx.strokeStyle = borderStroke;
+          ctx.lineWidth = 2.8;
+          drawRoundedRect(ctx, bx, by, boxW, boxH, 13);
+          ctx.fill();
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bx + boxW / 2, by + boxH / 2 + 1);
+          ctx.restore();
+        };
+
+        // 1. Blue Highway Length Callout inside open upper-middle valley pointing to Blue Highway
+        drawCallout(
+          'ढुङ्गेपानी-सतबाझ-छेला = 34 Km',
+          toCanvasX(0.475),
+          toCanvasY(0.365),
+          toCanvasX(0.640),
+          toCanvasY(0.276),
+          'rgba(23, 37, 84, 0.95)',
+          '#60a5fa',
+          '#3b82f6'
+        );
+
+        // 2. Red Shortcut Length Callout positioned cleanly so it stays 100% unclipped inside the 5s zoomed focus!
+        drawCallout(
+          'ढुङ्गेपानी-छेला = 16km Max',
+          toCanvasX(0.452),
+          toCanvasY(0.750),
+          toCanvasX(0.242),
+          toCanvasY(0.720),
+          'rgba(127, 29, 29, 0.95)',
+          '#fb7185',
+          '#ef4444'
+        );
+      }
+
       // =========================================================================
-      // 10. CONTINUOUS SMART TITLE & SUMMARY DIALOGUE BOX (TOP ➜ CENTER)
-      //     • Phase 1: Compact Nepali Strategic Road Title + Live HUD at TOP (doesn't disturb view!)
-      //     • After Both Reach Finish (छेला) & Throughout Phase 2 Return:
-      //       Continuous Summary Dialogue Box stays cleanly at TOP with full Time, Speed & Return info!
-      //     • After Both Return to Starting Point (ढुङ्गेपानी):
-      //       Smoothly transitions to CENTER of 9:16 screen with complete Round-Trip Finale!
+      // 10. END-OF-VIDEO FULL-SCREEN 9:16 BIG-TEXT SUMMARY DIALOGUE BOX ONLY
+      //     • During Phase 1, Mid-Hold & Phase 2: ZERO top dialogue boxes so
+      //       the enlarged satellite map fits 100% of the 9:16 screen unobstructed!
+      //     • At End of Video (FINALE): Full 9:16 screen dialogue box fades in
+      //       smoothly with BIG, crisp, broadcast-grade Nepali & English texts.
       // =========================================================================
       function drawBroadcastTitleAndSummary(metrics) {
-        const W = canvas.width;
-        const H = canvas.height;
-        ctx.save();
-
-        const diffKm = Math.abs(state.blueKm - state.redKm).toFixed(1);
-        const diffMin = Math.round(Math.abs(metrics.blueOutTotalMin - metrics.redOutTotalMin));
-
-        // 1. Subtle dark vignette only during Final Center Summary reveal
-        if (metrics.centerTransition > 0.01) {
-          ctx.fillStyle = `rgba(5, 8, 18, ${0.58 * metrics.centerTransition})`;
-          ctx.fillRect(0, 0, W, H);
-        }
-
-        // 2. Permanent Crisp Road Name & Sub-Name Title Banner at very top (y = 14 .. 96)
-        const pad = 18;
-        const titleW = W - pad * 2;
-        const titleH = 82;
-        const titleY = 14;
-
-        ctx.fillStyle = 'rgba(8, 13, 25, 0.94)';
-        ctx.strokeStyle = 'rgba(244, 63, 94, 0.58)';
-        ctx.lineWidth = 1.8;
-        drawRoundedRect(ctx, pad, titleY, titleW, titleH, 16);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 22px "Noto Sans Devanagari", Inter, sans-serif';
-        ctx.fillText('छेला-दुर्गाभवानी-ढुंगेपानी (१६ कि.मी. vs ३४ कि.मी.)', W / 2, titleY + 26);
-
-        // Auto-fit full sub-name cleanly inside the 9:16 top title banner
-        const subNameText = 'दशरथचन्द नगरपालिका र दोगडाकेदार गाउँपालिकाको संयुक्त समन्वयमा सम्भावित प्रस्तावित सडक प्रदेश सहायक मार्ग बन्ने';
-        let subFontSize = 13.5;
-        ctx.font = `800 ${subFontSize}px "Noto Sans Devanagari", Inter, sans-serif`;
-        while (ctx.measureText(subNameText).width > titleW - 26 && subFontSize > 9.5) {
-          subFontSize -= 0.5;
-          ctx.font = `800 ${subFontSize}px "Noto Sans Devanagari", Inter, sans-serif`;
-        }
-        ctx.fillStyle = '#fde047';
-        ctx.fillText(subNameText, W / 2, titleY + 58);
-
-        // 3. PHASE 1: Compact Live Duel Bar at TOP (y = 104 .. 248) — never disturbs mountain view
-        if (metrics.phase === 'PHASE1') {
-          const barY = 104;
-          const barH = 144;
-          ctx.fillStyle = 'rgba(9, 14, 27, 0.90)';
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-          ctx.lineWidth = 1.6;
-          drawRoundedRect(ctx, pad, barY, titleW, barH, 16);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#38bdf8';
-          ctx.font = '800 14px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText('चरण १: ढुङ्गेपानी ➜ छेला (प्रस्थान तुलना)', pad + 16, barY + 22);
-
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#fef08a';
-          ctx.font = '800 14.5px Inter, sans-serif';
-          ctx.fillText(`⏱ ${formatMinutes(metrics.simTimeMin)}`, pad + titleW - 16, barY + 22);
-
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-          ctx.beginPath();
-          ctx.moveTo(pad + 14, barY + 38);
-          ctx.lineTo(pad + titleW - 14, barY + 38);
-          ctx.stroke();
-
-          const colW = (titleW - 42) / 2;
-          const leftX = pad + 16;
-          const rightX = pad + 26 + colW;
-          const rowY = barY + 50;
-
-          // Red Jeep 1 Column
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#fb7185';
-          ctx.font = '800 13.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            metrics.redProgress >= 1 ? '🔴 Jeep 1 (Red 16km) • छेला पुग्यो 🏆' : `🔴 Jeep 1 (Red) • ${metrics.redTerrainLabel}`,
-            leftX, rowY + 8
-          );
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 13px Inter, sans-serif';
-          ctx.fillText(
-            `${metrics.redDistDone.toFixed(1)} km | ${metrics.redProgress >= 1 ? `Avg ${metrics.redAvgSpeedKmh.toFixed(1)}` : metrics.redSpeedNow} km/h | ${formatMinutes(metrics.redTimeUsed)}`,
-            leftX, rowY + 30
-          );
-          ctx.fillStyle = '#fde68a';
-          ctx.font = '700 11.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(`स्थान: ${metrics.redVillageNow.ne} • उचाइ ${Math.round(metrics.redElevM)}m`, leftX, rowY + 50);
-
-          ctx.fillStyle = 'rgba(255,255,255,0.14)';
-          drawRoundedRect(ctx, leftX, rowY + 64, colW, 8.5, 4);
-          ctx.fill();
-          ctx.fillStyle = metrics.redProgress >= 1 ? '#10b981' : '#ef4444';
-          drawRoundedRect(ctx, leftX, rowY + 64, Math.max(6, colW * metrics.redProgress), 8.5, 4);
-          ctx.fill();
-
-          // Blue Jeep 2 Column
-          ctx.fillStyle = '#818cf8';
-          ctx.font = '800 13.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            metrics.blueProgress >= 1 ? '🔵 Jeep 2 (Blue 34km) • छेला पुग्यो' : `🔵 Jeep 2 (Blue) • ${metrics.blueTerrainLabel}`,
-            rightX, rowY + 8
-          );
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 13px Inter, sans-serif';
-          ctx.fillText(
-            `${metrics.blueDistDone.toFixed(1)} km | ${metrics.blueProgress >= 1 ? `Avg ${metrics.blueAvgSpeedKmh.toFixed(1)}` : metrics.blueSpeedNow} km/h | ${formatMinutes(metrics.blueTimeUsed)}`,
-            rightX, rowY + 30
-          );
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 11.5px Inter, sans-serif';
-          ctx.fillText('20km Straight • 3km Up • 11km Straight', rightX, rowY + 50);
-
-          ctx.fillStyle = 'rgba(255,255,255,0.14)';
-          drawRoundedRect(ctx, rightX, rowY + 64, colW, 8.5, 4);
-          ctx.fill();
-          ctx.fillStyle = metrics.blueProgress >= 1 ? '#38bdf8' : '#3b82f6';
-          drawRoundedRect(ctx, rightX, rowY + 64, Math.max(6, colW * metrics.blueProgress), 8.5, 4);
-          ctx.fill();
-
-          // Early Arrival Toast Pill when Red reaches छेला first
-          if (metrics.redProgress >= 1 && metrics.blueProgress < 1) {
-            const msg = `🏆 Red छोटो मार्गबाट जिप ${formatShortEta(metrics.redOutTotalMin)} मै छेला पुग्यो (औसत ${metrics.redAvgSpeedKmh.toFixed(1)} km/h)!`;
-            ctx.font = '800 13.5px "Noto Sans Devanagari", Inter, sans-serif';
-            const mw = ctx.measureText(msg).width + 28;
-            const mx = (W - mw) / 2;
-            const my = barY + barH + 8;
-            ctx.fillStyle = 'rgba(6, 78, 59, 0.95)';
-            ctx.strokeStyle = '#34d399';
-            ctx.lineWidth = 2;
-            drawRoundedRect(ctx, mx, my, mw, 32, 10);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = '#ecfdf5';
-            ctx.textAlign = 'center';
-            ctx.fillText(msg, W / 2, my + 16.5);
-          }
-
-          ctx.restore();
+        // Keep the entire 9:16 map completely unobstructed until the end of the video!
+        if (metrics.phase !== 'FINALE' || metrics.centerTransition <= 0.01) {
           return;
         }
 
-        // 4. CONTINUOUS SUMMARY DIALOGUE BOX (MID_SUMMARY at TOP ➜ PHASE 2 at TOP ➜ FINALE smoothly at CENTER!)
-        const ct = metrics.centerTransition; // 0 = Top, 1 = Center
-        const topW = W - pad * 2;
-        const centerW = W - 64;
-        const boxW = topW + (centerW - topW) * ct;
-        const topH = 176;
-        const centerH = 348;
-        const boxH = topH + (centerH - topH) * ct;
+        const W = canvas.width;
+        const H = canvas.height;
+        const ct = metrics.centerTransition;
+        const diffKm = Math.abs(state.blueKm - state.redKm).toFixed(1);
+        const diffMin = Math.round(Math.abs(metrics.blueOutTotalMin - metrics.redOutTotalMin));
+        const pctFaster = Math.round((diffMin / Math.max(1, metrics.blueOutTotalMin)) * 100);
 
-        const topY = 104;
-        const centerY = (H - centerH) / 2;
-        const boxY = topY + (centerY - topY) * ct;
-        const boxX = (W - boxW) / 2;
+        ctx.save();
 
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-        ctx.shadowBlur = 18 + 14 * ct;
-        ctx.fillStyle = 'rgba(9, 15, 29, 0.96)';
-        ctx.strokeStyle = metrics.phase === 'FINALE' ? '#34d399' : '#fbbf24';
-        ctx.lineWidth = 2.4;
-        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 18);
+        // Deep cinematic backdrop dimming over the map
+        ctx.fillStyle = `rgba(4, 8, 18, ${0.86 * ct})`;
+        ctx.fillRect(0, 0, W, H);
+
+        // Full-Screen 9:16 Dialogue Card (occupies nearly the entire 900 x 1600 screen)
+        ctx.globalAlpha = Math.min(1, ct * 1.15);
+        const pad = 22;
+        const boxX = pad;
+        const boxY = 26 + (1 - ct) * 36;
+        const boxW = W - pad * 2;
+        const boxH = H - 52;
+        const maxInnerTextW = boxW - 56;
+
+        const cardGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+        cardGrad.addColorStop(0, 'rgba(10, 18, 36, 0.98)');
+        cardGrad.addColorStop(0.5, 'rgba(8, 14, 28, 0.98)');
+        cardGrad.addColorStop(1, 'rgba(13, 21, 38, 0.98)');
+
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.90)';
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = cardGrad;
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3.5;
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 28);
         ctx.fill();
         ctx.stroke();
         ctx.shadowBlur = 0;
 
-        // Dialogue Header
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = metrics.phase === 'FINALE' ? '#34d399' : '#fde047';
-        ctx.font = `900 ${15.5 + 3.5 * ct}px "Noto Sans Devanagari", Inter, sans-serif`;
 
-        const headerTitle = metrics.phase === 'MID_SUMMARY'
-          ? '🏁 चरण १ सम्पन्न (छेला) — यात्रा सारांश • अब विपरीत मार्गबाट फर्कँदै!'
-          : metrics.phase === 'PHASE2'
-            ? '🔄 चरण २: विपरीत मार्गबाट ढुङ्गेपानी फर्कँदै (Jeep 1 ➜ Blue • Jeep 2 ➜ Red)'
-            : '🏆 दोहोरो यात्रा सम्पन्न — छेला-दुर्गाभवानी-ढुंगेपानी सारांश';
-        ctx.fillText(headerTitle, W / 2, boxY + 26 + 8 * ct);
+        // 1. Top Province & Strategic Tag Pill
+        const tagText = 'सुदूरपश्चिम प्रदेश • बैतडी • प्रस्तावित प्रदेश सहायक मार्ग';
+        ctx.font = '800 22px "Noto Sans Devanagari", Inter, sans-serif';
+        const tagW = Math.min(boxW - 40, ctx.measureText(tagText).width + 44);
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.25)';
+        ctx.strokeStyle = 'rgba(251, 113, 133, 0.78)';
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, W / 2 - tagW / 2, boxY + 34, tagW, 48, 24);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fda4af';
+        ctx.fillText(tagText, W / 2, boxY + 59, tagW - 24);
+
+        // 2. BIG Main Road Name Title
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 48px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('छेला-दुर्गाभवानी-ढुंगेपानी', W / 2, boxY + 136, maxInnerTextW);
+
+        // 3. BIG Two-Line Sub-Name
+        ctx.fillStyle = '#fde047';
+        ctx.font = '800 24px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('दशरथचन्द नगरपालिका र दोगडाकेदार गाउँपालिकाको संयुक्त समन्वयमा', W / 2, boxY + 194, maxInnerTextW);
+        ctx.fillText('सम्भावित प्रस्तावित सडक प्रदेश सहायक मार्ग बन्ने', W / 2, boxY + 232, maxInnerTextW);
 
         // Divider
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(boxX + 18, boxY + 46 + 10 * ct);
-        ctx.lineTo(boxX + boxW - 18, boxY + 46 + 10 * ct);
+        ctx.moveTo(boxX + 36, boxY + 268);
+        ctx.lineTo(boxX + boxW - 36, boxY + 268);
         ctx.stroke();
 
-        // Compact 2-Column Time & Speed Comparison Inside Dialogue Box
-        const innerPad = 18;
-        const cW = (boxW - innerPad * 3) / 2;
-        const c1X = boxX + innerPad;
-        const c2X = c1X + cW + innerPad;
-        const cardTop = boxY + 56 + 14 * ct;
-        const cardH = 68 + 18 * ct;
+        // 4. BIG Comparison Card 1: RED SHORTCUT ROAD (16km Max)
+        const cX = boxX + 28;
+        const cW = boxW - 56;
+        const maxCardW = cW - 36;
+        const redY = boxY + 294;
+        const cardH = 268;
 
-        // Red Path Metric Box
-        ctx.fillStyle = 'rgba(127, 29, 29, 0.42)';
-        ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
-        ctx.lineWidth = 1.5;
-        drawRoundedRect(ctx, c1X, cardTop, cW, cardH, 11);
+        ctx.fillStyle = 'rgba(127, 29, 29, 0.48)';
+        ctx.strokeStyle = '#f87171';
+        ctx.lineWidth = 2.8;
+        drawRoundedRect(ctx, cX, redY, cW, cardH, 22);
         ctx.fill();
         ctx.stroke();
 
-        ctx.textAlign = 'left';
         ctx.fillStyle = '#fda4af';
-        ctx.font = '800 13px "Noto Sans Devanagari", Inter, sans-serif';
-        ctx.fillText('🔴 छोटो पहाडी मार्ग (१६ कि.मी.)', c1X + 12, cardTop + 18);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 15px Inter, sans-serif';
-        ctx.fillText(`समय: ${formatShortEta(metrics.redOutTotalMin)}  •  औसत ${metrics.redAvgSpeedKmh.toFixed(1)} km/h`, c1X + 12, cardTop + 40);
-        ctx.fillStyle = '#fde68a';
-        ctx.font = '600 11.5px "Noto Sans Devanagari", Inter, sans-serif';
-        ctx.fillText('उचाइ: 1,016m – 1,604m (पार्स–कुलौन–दुर्गाभवानी)', c1X + 12, cardTop + 58 + 8 * ct);
+        ctx.font = '900 32px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('🔴 ढुङ्गेपानी-छेला = 16km Max', W / 2, redY + 46, maxCardW);
 
-        // Blue Path Metric Box
-        ctx.fillStyle = 'rgba(30, 58, 138, 0.42)';
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.55)';
-        ctx.lineWidth = 1.5;
-        drawRoundedRect(ctx, c2X, cardTop, cW, cardH, 11);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 42px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText(`समय: ${formatShortEta(metrics.redOutTotalMin)}   •   गति: ${metrics.redAvgSpeedKmh.toFixed(1)} km/h`, W / 2, redY + 114, maxCardW);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 23px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('ढुङ्गेपानी → पार्स → टाग्गाउ → कुलौन (🏫) → दुर्गाभवानी → बरुकाली → छेला', W / 2, redY + 176, maxCardW);
+
+        ctx.fillStyle = '#86efac';
+        ctx.font = '800 23px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('उचाइ: 1,016m – 1,604m  •  दुवै तर्फको यात्रामा सबैभन्दा छिटो 🏆', W / 2, redY + 228, maxCardW);
+
+        // 5. BIG Comparison Card 2: BLUE HIGHWAY ROAD (34 Km)
+        const blueY = redY + cardH + 26;
+        ctx.fillStyle = 'rgba(30, 58, 138, 0.48)';
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2.8;
+        drawRoundedRect(ctx, cX, blueY, cW, cardH, 22);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#93c5fd';
-        ctx.font = '800 13px "Noto Sans Devanagari", Inter, sans-serif';
-        ctx.fillText('🔵 राजमार्ग घुमाउरो बाटो (३४ कि.मी.)', c2X + 12, cardTop + 18);
+        ctx.font = '900 32px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('🔵 ढुङ्गेपानी-सतबाझ-छेला = 34 Km', W / 2, blueY + 46, maxCardW);
+
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 15px Inter, sans-serif';
-        ctx.fillText(`समय: ${formatShortEta(metrics.blueOutTotalMin)}  •  औसत ${metrics.blueAvgSpeedKmh.toFixed(1)} km/h`, c2X + 12, cardTop + 40);
+        ctx.font = '900 42px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText(`समय: ${formatShortEta(metrics.blueOutTotalMin)}   •   गति: ${metrics.blueAvgSpeedKmh.toFixed(1)} km/h`, W / 2, blueY + 114, maxCardW);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 23px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('देउलेक → श्रीकोट → NH66 / H14 → सत्बाँज → गुरुखोला → खलङ्गा (NH03)', W / 2, blueY + 176, maxCardW);
+
         ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 11.5px "Noto Sans Devanagari", Inter, sans-serif';
-        ctx.fillText('20km सोझो • 3km उकालो • 11km सोझो (H14/F50)', c2X + 12, cardTop + 58 + 8 * ct);
+        ctx.font = '700 23px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('पहाडी खण्ड: 20 km सोझो • 3 km उकालो • 11 km सोझो', W / 2, blueY + 228, maxCardW);
 
-        // Bottom live status / Savings ribbon inside the dialogue box
-        const footY = cardTop + cardH + 14;
-        if (metrics.phase === 'PHASE2') {
-          // Live return-trip tracker inside the top summary dialogue
-          const barW2 = boxW - 36;
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#34d399';
-          ctx.font = '800 12.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            `⚡ बचत: ${diffKm} कि.मी. र ~${diffMin} मिनेट  |  फर्काइ: Jeep 2 (Red) ${metrics.redDistDone.toFixed(1)}/16km • Jeep 1 (Blue) ${metrics.blueDistDone.toFixed(1)}/34km`,
-            boxX + 18, footY + 12
-          );
-          // Dual micro progress bar
-          ctx.fillStyle = 'rgba(255,255,255,0.14)';
-          drawRoundedRect(ctx, boxX + 18, footY + 25, barW2 * 0.48, 6, 3);
-          ctx.fill();
-          ctx.fillStyle = '#ef4444';
-          drawRoundedRect(ctx, boxX + 18, footY + 25, Math.max(5, barW2 * 0.48 * metrics.redProgress), 6, 3);
-          ctx.fill();
+        // 6. GIANT HIGHLIGHT SAVINGS BANNER
+        const savY = blueY + cardH + 28;
+        const savH = 202;
+        const savGrad = ctx.createLinearGradient(cX, savY, cX + cW, savY + savH);
+        savGrad.addColorStop(0, 'rgba(6, 95, 70, 0.88)');
+        savGrad.addColorStop(1, 'rgba(4, 120, 87, 0.88)');
+        ctx.fillStyle = savGrad;
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 3.2;
+        drawRoundedRect(ctx, cX, savY, cW, savH, 24);
+        ctx.fill();
+        ctx.stroke();
 
-          ctx.fillStyle = 'rgba(255,255,255,0.14)';
-          drawRoundedRect(ctx, boxX + 18 + barW2 * 0.52, footY + 25, barW2 * 0.48, 6, 3);
-          ctx.fill();
-          ctx.fillStyle = '#3b82f6';
-          drawRoundedRect(ctx, boxX + 18 + barW2 * 0.52, footY + 25, Math.max(5, barW2 * 0.48 * metrics.blueProgress), 6, 3);
-          ctx.fill();
-        } else if (metrics.phase === 'MID_SUMMARY') {
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#34d399';
-          ctx.font = '800 14.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(`⚡ छोटो मार्गले ${diffKm} कि.मी. दूरी र ~${diffMin} मिनेट समय बचत गर्‍यो!`, W / 2, footY + 16);
-        } else {
-          // Expanded Finale Center Card Details (fades in smoothly as card centers!)
-          ctx.save();
-          ctx.globalAlpha = Math.max(0.2, ct);
-          ctx.textAlign = 'center';
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = '800 27px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('⚡ प्रत्येक एकतर्फी यात्रामा प्रत्यक्ष बचत ⚡', W / 2, savY + 44, maxCardW);
 
-          // Highlight Banner
-          ctx.fillStyle = 'rgba(6, 78, 59, 0.72)';
-          ctx.strokeStyle = '#34d399';
-          ctx.lineWidth = 1.6;
-          drawRoundedRect(ctx, boxX + 20, footY + 4, boxW - 40, 44, 11);
-          ctx.fill();
-          ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 46px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText(`${diffKm} कि.मी. कम दूरी  •  ~${diffMin} मिनेट बचत`, W / 2, savY + 108, maxCardW);
 
-          ctx.fillStyle = '#ecfdf5';
-          ctx.font = '900 15.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(`⚡ एकतर्फी बचत: ${diffKm} कि.मी. दूरी र ~${diffMin} मिनेट (दुवै तर्फ Red मार्ग विजयी!)`, W / 2, footY + 27);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = '900 27px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText(`(${pctFaster}% छिटो यात्रा • दोहोरो यात्रा र विपरीत मार्ग परीक्षण सफल!)`, W / 2, savY + 162, maxCardW);
 
-          // Opposite-Path Round Trip Verification
-          ctx.fillStyle = '#fde047';
-          ctx.font = '800 13px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            `दोहोरो यात्रा + 🚑 एम्बुलेन्स: रेड रोड हुँदै छेला–शाहिलेक (NH03) आकस्मिक सेवा सफल!`,
-            W / 2, footY + 70
-          );
+        // 7. BIG EMERGENCY AMBULANCE & PUBLIC BENEFIT CALLOUT
+        const ambY = savY + savH + 26;
+        const ambH = 192;
+        ctx.fillStyle = 'rgba(153, 27, 27, 0.36)';
+        ctx.strokeStyle = 'rgba(252, 165, 165, 0.68)';
+        ctx.lineWidth = 2.4;
+        drawRoundedRect(ctx, cX, ambY, cW, ambH, 22);
+        ctx.fill();
+        ctx.stroke();
 
-          // Nepali Strategic Road Vision Statement
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '600 12.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            'दशरथचन्द नगरपालिका र दोगडाकेदार गाउँपालिकाको संयुक्त समन्वयमा',
-            W / 2, footY + 100
-          );
-          ctx.fillStyle = '#93c5fd';
-          ctx.font = '700 12.5px "Noto Sans Devanagari", Inter, sans-serif';
-          ctx.fillText(
-            'सम्भावित प्रस्तावित सडक प्रदेश सहायक मार्ग बन्ने रणनीतिक जीवनरेखा।',
-            W / 2, footY + 124
-          );
-          ctx.restore();
-        }
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '900 30px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('🚑 आकस्मिक एम्बुलेन्स तथा जनसेवा जीवनरेखा', W / 2, ambY + 46, maxCardW);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 24px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('रेड रोड ➜ छेला ➜ शाहिलेक (NH03) हुँदै गोठालापानी जिल्ला अस्पतालमा', W / 2, ambY + 102, maxCardW);
+        ctx.fillText('गम्भीर बिरामी र सुत्केरीलाई छिटो सुरक्षित एम्बुलेन्स पहुँच।', W / 2, ambY + 144, maxCardW);
+
+        // 8. Footer Closing Line
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '800 23px "Noto Sans Devanagari", Inter, sans-serif';
+        ctx.fillText('NH66 (ढुङ्गेपानी) ⟷ NH03 (छेला/शाहिलेक) • अन्तर–पालिका रणनीतिक मार्ग', W / 2, boxY + boxH - 36, maxInnerTextW);
 
         ctx.restore();
       }
@@ -2765,6 +2766,9 @@
         const nowMs = performance.now();
         const metrics = getSimulationMetrics();
 
+        // Enforce exact 5.0-second Red-Road intro focus -> smooth return to original 1.0x map
+        applyIntroFocusCamera();
+
         // Layer 1..6 wrapped inside Interactive Zoom & Pan Camera Transform
         ctx.clearRect(0, 0, W, H);
         ctx.save();
@@ -2806,6 +2810,9 @@
 
         // Layer 5: Priority Top-Layer Labels (ढुङ्गेपानी, दुर्गाभवानी, बरुकाली, छेला)
         drawPriorityTopLabels(metrics);
+
+        // Layer 5B: Medium-Big In-Map Road Length Labels for Both Roads
+        drawRoadLengthCallouts();
 
         // Layer 6: Animated Realistic White 4x4 Jeeps (Swapping to Opposite Paths in Phase 2!)
         const redSample = sampleCurveAtProgress(redCurve, metrics.redProgress, metrics.isReturn);
@@ -3076,6 +3083,8 @@
 
           state.elapsedSec = 0;
           state.particles = [];
+          state.userCameraOverride = false; // Always record the exact 5s zoomed focus intro -> 1.0x original map!
+          applyIntroFocusCamera();
           state.isPlaying = true;
           updatePlayPauseIcons();
 
@@ -3130,6 +3139,8 @@
       btnRestart.addEventListener('click', () => {
         state.elapsedSec = 0;
         state.particles = [];
+        state.userCameraOverride = false; // Replay the initial 5-second zoomed focus cleanly
+        applyIntroFocusCamera();
         state.isPlaying = true;
         updatePlayPauseIcons();
       });
@@ -3292,6 +3303,7 @@
         try {
           rebuildCurves();
           loadRealSatelliteTiles(canvas.width, canvas.height);
+          applyIntroFocusCamera();
           updateZoomUI();
           updatePlayPauseIcons();
           requestAnimationFrame(animate);
